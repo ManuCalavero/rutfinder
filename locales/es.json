@@ -25,7 +25,8 @@
     "lead": "¿Tienes o conoces un RUTF",
     "more": " que no está en el directorio",
     "end": "?",
-    "cta": "Escríbenos"
+    "cta": "Escríbenos",
+    "label": "Aviso"
   },
   "footer": {
     "claim1": "Todos los RUTF,",

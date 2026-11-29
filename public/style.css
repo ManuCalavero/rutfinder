@@ -33,8 +33,9 @@
   --surface: #ffffff;
   --hover: #edebe7;
   --line: #e3e1dc;
-  --red: #db180d;
-  --red-dark: #a8120a;
+  /* Rojo de acción: 8:1 con texto blanco y 7,2:1 como texto sobre el lienzo (WCAG AAA). El logo conserva el rojo de marca #db180d. */
+  --red: #a2120a;
+  --red-dark: #7f0e08;
   --red-soft: #fde8e6;
   --radius: 10px;
   --radius-lg: 14px;
@@ -198,10 +199,10 @@ select { padding-top: 0; padding-bottom: 0; padding-right: 40px; appearance: non
 .badge-red { color: var(--red-dark); background: var(--red-soft); }
 /* Etiquetas de la ficha por tipo (fields.js → BADGE_KINDS): producción, dieta, evidencia y UNICEF */
 .badge .icon { width: 13px; height: 13px; margin: 0 5px 0 -1px; vertical-align: -2px; stroke-width: 2; }
-.badge-blue { color: #1f4fa8; background: #e6eefb; }
-.badge-violet { color: #5a43a6; background: #ede8fb; }
-.badge-green { color: #1d6b38; background: #e2f1e5; }
-.badge-amber { color: #855400; background: #fcefd2; }
+.badge-blue { color: #1a4390; background: #e6eefb; }
+.badge-violet { color: #4b3891; background: #ede8fb; }
+.badge-green { color: #18592e; background: #e2f1e5; }
+.badge-amber { color: #6e4600; background: #fcefd2; }
 
 /* Tablas */
 .table-wrap { overflow-x: auto; }
@@ -332,11 +333,11 @@ th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { opac
   --font-wordmark: "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   /* Complementarios del rojo: fondos de iconos y de las tarjetas de la portada, nunca acciones ni estados. */
-  --mint: #0b6b57; --mint-soft: #ddf2ea;
-  --peach: #a3401e; --peach-soft: #f7e4da;
-  --sun: #8a5800;  --sun-soft: #fcefd2;
-  --lilac: #5a43a6; --lilac-soft: #ebe5fb;
-  --green: #1d6b38; --green-dot: #2e9150; --green-soft: #e2f1e5;
+  --mint: #095948; --mint-soft: #ddf2ea;
+  --peach: #7f3217; --peach-soft: #f7e4da;
+  --sun: #6e4600;  --sun-soft: #fcefd2;
+  --lilac: #503c94; --lilac-soft: #ebe5fb;
+  --green: #18592e; --green-dot: #2e9150; --green-soft: #e2f1e5;
   --lime-soft: #eef6d4;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -347,7 +348,7 @@ body.public { --grid-line: #e4def1; background: linear-gradient(var(--grid-line)
 .public .btn { border-radius: 999px; }
 
 /* Friso y menú */
-.banner { display: block; padding: 13px 16px; font-size: 13px; line-height: 1.4; text-align: center; color: rgba(255, 255, 255, 0.9); background: var(--red); transition: background 0.15s; }
+.banner { display: block; padding: 13px 16px; font-size: 13px; line-height: 1.4; text-align: center; color: #fff; background: var(--red); transition: background 0.15s; }
 .banner:hover { background: var(--red-dark); }
 .banner-ico { display: inline-flex; margin-right: 8px; vertical-align: top; }
 .banner-ico .icon { width: 18px; height: 18px; color: #fff; }
@@ -456,7 +457,7 @@ body.public { --grid-line: #e4def1; background: linear-gradient(var(--grid-line)
 .fcard-text h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; }
 .fcard-text p { max-width: 36ch; margin: 0; font-size: 15.5px; line-height: 1.55; }
 .fcard-logo { color: var(--red); }
-.fcard-text p { color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.fcard-text p { color: var(--muted); }
 /* Piezas de interfaz (decorativas): se cortan por la derecha con un fundido, como si siguieran fuera de la tarjeta */
 .art-code { width: 100%; padding: 20px 22px; font-size: 15px; line-height: 2; white-space: nowrap; background: var(--canvas); border: 1px solid var(--line); border-right: 0; border-radius: 12px 0 0 12px; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 98%); mask-image: linear-gradient(90deg, #000 62%, transparent 98%); }
 .art-code p { margin: 0; }
@@ -492,8 +493,8 @@ body.public { --grid-line: #e4def1; background: linear-gradient(var(--grid-line)
 .contact .tint-red { color: #fff; background: var(--red); }
 .contact label { color: rgba(255, 255, 255, 0.86); }
 .contact input, .contact textarea { color: #fff; background: #1d1d20; border-color: #34343a; }
-.contact input:focus, .contact textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(219, 24, 13, 0.35); }
-.contact .form-note { color: rgba(255, 255, 255, 0.55); }
+.contact input:focus, .contact textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(162, 18, 10, 0.35); }
+.contact .form-note { color: rgba(255, 255, 255, 0.78); }
 .contact-text .tint + h2 { margin-top: 16px; }
 .contact-row { display: grid; gap: 16px 12px; }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -715,7 +716,7 @@ body.public { --grid-line: #e4def1; background: linear-gradient(var(--grid-line)
    menú lateral blanco, barra superior y tarjetas. La web pública no cambia.
    ========================================================= */
 .app {
-  --green: #1d6b38;
+  --green: #18592e;
   --green-soft: #e2f1e5;
   --panel-radius: 18px;
 }
@@ -1026,17 +1027,17 @@ input.is-valid:not(:focus) { border-color: #9fcfae; }
 .feed-soon p { margin: 0; color: var(--muted); line-height: 1.6; }
 .feed-ico { display: grid; place-items: center; width: 48px; height: 48px; color: var(--red); background: var(--red-soft); border-radius: 14px; }
 .feed-ico .icon { width: 24px; height: 24px; }
-.feed-badge { padding: 2px 10px; font-size: 12px; font-weight: 600; line-height: 20px; color: #1d6b38; background: #e2f1e5; border-radius: 999px; }
+.feed-badge { padding: 2px 10px; font-size: 12px; font-weight: 600; line-height: 20px; color: #18592e; background: #e2f1e5; border-radius: 999px; }
 
 /* Semáforo de normas (standards.js): ficha, formulario del panel, listado del panel y /normas.
    Cada estado lleva icono y texto, no solo color. */
 .std-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; font-size: 12.5px; font-weight: 600; line-height: 20px; border-radius: 999px; white-space: nowrap; }
 .std-chip .icon { width: 13px; height: 13px; stroke-width: 2.6; }
 .std-chip b { font-weight: inherit; }
-.std-in { color: #1d6b38; background: #e2f1e5; }
+.std-in { color: #18592e; background: #e2f1e5; }
 .std-out { color: var(--red-dark); background: var(--red-soft); }
-.std-none { color: #5c5b57; background: var(--hover); }
-.std-ok { color: #1d6b38; }
+.std-none { color: #4d4c49; background: var(--hover); }
+.std-ok { color: #18592e; }
 .std-quiet { color: var(--muted); }
 .std-bar { display: flex; gap: 3px; height: 8px; }
 .std-bar i { min-width: 6px; border-radius: 4px; }
@@ -1207,7 +1208,8 @@ input.is-valid:not(:focus) { border-color: #9fcfae; }
 .prose hr { margin: 2.4em 0; border: 0; border-top: 1px solid var(--line); }
 .prose code { padding: 1px 6px; font-size: 0.9em; background: var(--hover); border-radius: 6px; }
 /* Tablas: desplazamiento propio en móvil para no romper la página */
-.prose table { display: block; max-width: 100%; margin: 1.4em 0; overflow-x: auto; font-size: 16px; line-height: 1.5; border-collapse: collapse; }
+.prose .table-scroll { max-width: 100%; margin: 1.4em 0; overflow-x: auto; border-radius: 4px; }
+.prose table { min-width: 100%; font-size: 16px; line-height: 1.5; border-collapse: collapse; }
 .prose th, .prose td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .prose thead th { padding-top: 10px; padding-bottom: 10px; font-size: inherit; font-weight: 700; color: var(--ink); white-space: normal; background: var(--hover); border-top: 0; border-bottom: 2px solid #cfccc5; }
 

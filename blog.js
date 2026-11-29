@@ -46,7 +46,8 @@ function load() {
         keywords: data.keywords || '',
         lang: data.lang || 'es',
         // Contenido propio del repositorio (de confianza): Markdown → HTML.
-        html: marked.parse(body),
+        // Las tablas van en un contenedor con desplazamiento propio (app.js lo hace accesible con teclado).
+        html: marked.parse(body).replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, '</table></div>'),
         minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200)),
       };
     })

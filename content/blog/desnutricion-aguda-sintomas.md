@@ -1,118 +1,88 @@
 ---
 title: "Desnutrición aguda en niños: síntomas, causas y tratamiento"
-excerpt: "Guía clínica sobre desnutrición aguda infantil: cómo reconocer síntomas, evaluar severidad y tratar con RUTF."
+excerpt: "Cómo se reconoce la desnutrición aguda infantil, cómo se mide su gravedad con los criterios de la OMS y cómo se trata, en casa con RUTF o en el hospital."
 date: "2026-11-29"
-keywords: "desnutrición aguda, malnutrición infantil, síntomas desnutrición, tratamiento"
+keywords: "desnutrición aguda, emaciación, desnutrición aguda grave, perímetro braquial, tratamiento desnutrición infantil"
 ---
 
-## Desnutrición aguda: definición
+## Qué es la desnutrición aguda
 
-La **desnutrición aguda** es la pérdida rápida de peso en un período corto (semanas a meses), causada por:
+La **desnutrición aguda**, también llamada **emaciación**, es una pérdida de peso rápida o una falta de aumento de peso que deja al niño demasiado delgado para su estatura. También incluye el **edema nutricional**: hinchazón por retención de líquidos.
 
-- Falta de acceso a alimentos
-- Infecciones recurrentes
-- Mala absorción nutritiva
-- Combinaciones de los anteriores
+Suele aparecer en semanas o pocos meses, a menudo tras una enfermedad o una falta grave de alimentos. Es la forma de desnutrición con más riesgo inmediato de muerte.
 
-Afecta principalmente a niños menores de 5 años en contextos de pobreza, conflicto y emergencias.
+Según las estimaciones conjuntas de UNICEF, la OMS y el Banco Mundial (edición de 2023), unos **45 millones** de niños menores de cinco años sufrían emaciación, y **13,7 millones** de ellos en su forma grave.
 
-## Síntomas de desnutrición aguda
+## Señales de alerta
 
-### Signos clínicos visibles
+- Delgadez visible: costillas, hombros y caderas marcados
+- Brazos y muslos finos, con la piel floja
+- Hinchazón en ambos pies que deja hoyuelo al presionar (edema)
+- Cansancio, poca actividad, irritabilidad o apatía
+- Falta de apetito
+- Enfermedades frecuentes, como diarrea o neumonía
 
-- **Pérdida evidente de peso**: costillas, caderas y vértebras prominentes
-- **Piel flácida**: pierde elasticidad, especialmente en brazos y muslos
-- **Cabello**: se vuelve quebradizo, pálido o rojizo (signo de mal pronóstico)
-- **Edema**: hinchazón en pies y manos (en malnutrición severa)
-- **Expresión facial**: pérdida de las mejillas redondas características de la infancia
+Estas señales orientan, pero el diagnóstico se hace midiendo.
 
-### Síntomas sistémicos
+## Cómo se mide la gravedad
 
-- Debilidad general y falta de energía
-- Irritabilidad o apatía
-- Infecciones recurrentes (tuberculosis, diarrea, neumonía)
-- Anemia (palidez de conjuntivas y palmas)
+En niñas y niños de 6 a 59 meses, la OMS usa tres criterios:
 
-## Evaluación: Peso para la Altura (P/T)
-
-Los profesionales usan el **indicador Peso para la Altura (P/T)** para clasificar:
-
-| Clasificación | P/T respecto a la mediana | Severidad |
+| Criterio | Desnutrición aguda moderada | Desnutrición aguda grave |
 |---|---|---|
-| Normal | ≥ 90% | — |
-| Desnutrición moderada | 70-89% | Moderada |
-| Desnutrición severa | < 70% | Severa |
+| Peso para la talla (puntuación z) | Entre −3 y −2 | Menor de −3 |
+| Perímetro braquial | De 115 a menos de 125 mm | Menor de 115 mm |
+| Edema bilateral con fóvea | — | Presente (cualquier grado) |
 
-Además se evalúa:
-- **Perímetro braquial (PB)**: circunferencia del brazo sin edema
-- **Presencia de edema bilateral**: signo de desnutrición severa
+Basta un criterio para clasificar al niño. El **perímetro braquial** se mide con una cinta de colores en el brazo y es muy útil en la comunidad: es rápido, barato y predice bien el riesgo de muerte.
 
-## Causas inmediatas
+## Por qué ocurre
 
-La desnutrición aguda resulta de:
+La desnutrición aguda casi nunca tiene una sola causa. Suelen combinarse:
 
-1. **Ingesta insuficiente**: falta de alimentos, comidas poco frecuentes
-2. **Enfermedades infecciosas**: diarrea, malaria, neumonía
-3. **Absorción deficiente**: enfermedad celíaca, tuberculosis intestinal
-4. **Combinaciones**: desnutrición + infección crea ciclo vicioso
+- **Comer poco o mal**: falta de alimentos, comidas poco variadas, lactancia interrumpida
+- **Enfermedades**: diarrea, sarampión, malaria o neumonía, que quitan el apetito y aumentan las necesidades
+- **Causas de fondo**: pobreza, conflictos, crisis climáticas, falta de agua segura y saneamiento, y acceso difícil a la salud
 
-## Tratamiento: Protocolo recomendado
+La desnutrición debilita las defensas y las infecciones agravan la desnutrición: un círculo que hay que romper a la vez por los dos lados.
 
-### Fase 1: Estabilización (si hay complicaciones)
+## Cómo se trata
 
-Para desnutrición severa **complicada**:
-- Hospitalización
-- Manejo de infecciones
-- Reintroducción cuidadosa de nutrientes
+### En casa, con RUTF
 
-### Fase 2: Rehabilitación nutricional
+Los niños con desnutrición aguda grave **sin complicaciones médicas y con apetito** se tratan de forma ambulatoria. Reciben RUTF en una cantidad calculada según su peso, un tratamiento médico básico (por ejemplo, antibióticos según el protocolo) y controles periódicos en el centro de salud. Este modelo comunitario lo respaldan la OMS y UNICEF desde 2007.
 
-Para la mayoría de casos (desnutrición **no complicada**):
-- **RUTF**: 150-200 kcal/kg/día
-- Seguimiento semanal de peso
-- Duración: 8-12 semanas típicamente
+### En el hospital
 
-### Fase 3: Recuperación
+Los niños **con complicaciones**, como falta de apetito, infección grave, deshidratación o edema grave, se ingresan. Primero se estabilizan con leche terapéutica F-75 y tratamiento médico. Después pasan a F-100 o a RUTF y, cuando mejoran, siguen el tratamiento en casa.
 
-- Seguimiento post-alta
-- Educación nutricional
-- Seguimiento de crecimientos
+### Desnutrición aguda moderada
 
-## Diferencia: Desnutrición aguda vs. crónica
+Para los casos moderados, la guía de la OMS de 2023 recomienda priorizar la buena alimentación, el asesoramiento y la atención sanitaria. Se pueden añadir alimentos suplementarios específicos según la situación y los recursos.
 
-| Aspecto | Desnutrición aguda | Desnutrición crónica |
+## Cómo se evalúa un programa
+
+Las **normas mínimas de Esfera** (Sphere) para el tratamiento de la desnutrición aguda grave fijan, entre las altas del programa:
+
+- Recuperados: más del 75 %
+- Fallecidos: menos del 10 %
+- Abandonos: menos del 15 %
+
+## Aguda y crónica no son lo mismo
+
+| | Desnutrición aguda | Desnutrición crónica |
 |---|---|---|
-| **Tiempo de desarrollo** | Semanas-meses | Meses-años |
-| **Indicador** | Peso para altura | Altura para edad |
-| **Reversibilidad** | Alta (con tratamiento) | Daño permanente en desarrollo |
-| **Intervención** | RUTF, corto plazo | Intervenciones preventivas a largo plazo |
+| Qué refleja | Pérdida reciente de peso | Retraso del crecimiento acumulado |
+| Indicador | Peso para la talla, perímetro braquial | Talla para la edad |
+| Riesgo | Muerte a corto plazo | Secuelas en el desarrollo |
+| Respuesta | Tratamiento (RUTF, hospital) | Prevención en los primeros 1000 días |
 
-## Rol de RUTF en el tratamiento
+Un mismo niño puede tener las dos a la vez. Lo explicamos en [Malnutrición crónica: definición, causas y diferencias con la aguda](/blog/malnutricion-cronica).
 
-El RUTF es el **estándar de oro** para:
+## Fuentes
 
-- Tratamiento ambulatorio de desnutrición moderada
-- Seguimiento tras hospitalización
-- Programas comunitarios
-- Contextos donde la hospitalización no es viable
-
-**Eficacia**: 60-80% de recuperación en 12 semanas
-
-## Complicaciones sin tratamiento
-
-La desnutrición aguda no tratada lleva a:
-
-- Muerte (hasta 50% de riesgo en casos severos)
-- Daño cognitivo permanente
-- Cicatrices emocionales y del desarrollo
-
-## Acceso a evaluación y tratamiento
-
-Si sospechas desnutrición aguda:
-
-1. **Busca un profesional de salud**: médico, nutricionista o trabajador comunitario entrenado
-2. **Evalúa el P/T o PB**: diagnóstico comienza con medición
-3. **Accede a RUTF**: a través de programas gubernamentales, ONGs o clínicas privadas
-4. **Seguimiento**: pesar semanalmente y monitorear mejora
-
-RUTFinder te ayuda a localizar opciones de RUTF cercanas y profesionales capacitados en tu región.
+- OMS (2023). *Guideline on the prevention and management of wasting and nutritional oedema (acute malnutrition) in infants and children under 5 years.*
+- OMS y UNICEF (2009). *WHO child growth standards and the identification of severe acute malnutrition in infants and children.*
+- OMS, PMA, UNSCN y UNICEF (2007). *Community-based management of severe acute malnutrition.*
+- UNICEF, OMS y Banco Mundial (2023). *Levels and trends in child malnutrition: Joint Child Malnutrition Estimates.*
+- Sphere Association (2018). *Manual Esfera: carta humanitaria y normas mínimas para la respuesta humanitaria.*

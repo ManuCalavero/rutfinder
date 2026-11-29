@@ -5,8 +5,41 @@
 // 4) Catálogo en tarjetas, tabla o mapa, recordado en este navegador.
 // 5) Formularios: botón de ver/ocultar contraseña y mensajes de error bajo cada campo.
 // 6) Semáforo de normas (formulario del panel): el estado de cada valor se recalcula al escribir.
+// 7) Tablas con desplazamiento horizontal: se pueden enfocar y mover con el teclado (WCAG 2.1.1).
 // Se carga con defer: el DOM ya está listo cuando se ejecuta.
 (() => {
+  // Tablas anchas: si no caben, el contenedor recibe foco (flechas para desplazar) y se nombra
+  // con el titular que tiene encima, para que el lector de pantalla anuncie qué tabla es.
+  const headingBefore = (el) => {
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      for (let s = n.previousElementSibling; s; s = s.previousElementSibling) {
+        if (/^H[1-6]$/.test(s.tagName)) return s;
+        const inner = s.querySelectorAll('h1, h2, h3, h4');
+        if (inner.length) return inner[inner.length - 1];
+      }
+    }
+    return null;
+  };
+  const scrollables = () => document.querySelectorAll('.table-wrap, .table-scroll');
+  const markScrollable = () => scrollables().forEach((box) => {
+    const scrolls = box.scrollWidth > box.clientWidth + 1;
+    if (!scrolls) {
+      if (box.dataset.scrollMarked) { box.removeAttribute('tabindex'); box.removeAttribute('role'); box.removeAttribute('aria-label'); delete box.dataset.scrollMarked; }
+      return;
+    }
+    if (box.dataset.scrollMarked) return;
+    box.dataset.scrollMarked = '1';
+    box.tabIndex = 0;
+    box.setAttribute('role', 'region');
+    // Nombre propio («Rangos, tabla»): distinto del de la sección que la contiene.
+    const h = headingBefore(box);
+    const word = { es: 'tabla', en: 'table', fr: 'tableau', it: 'tabella' }[box.closest('[lang]')?.lang || document.documentElement.lang] || 'tabla';
+    box.setAttribute('aria-label', h ? `${h.textContent.trim()}, ${word}` : word);
+  });
+  markScrollable();
+  let resizeTimer;
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(markScrollable, 150); });
+
   const openDropdowns = () => document.querySelectorAll('details.dropdown[open]');
   document.addEventListener('click', (e) => {
     // También se cierran al elegir un enlace (el menú móvil lleva a anclas de la misma página).
@@ -63,6 +96,7 @@
   const show = (view) => {
     document.querySelectorAll('.products-view').forEach((el) => { el.hidden = el.dataset.view !== view; });
     toggles.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.toggleView === view)));
+    markScrollable(); // la tabla oculta no se podía medir hasta ahora
   };
   if (toggles.length) {
     let saved = 'grid';

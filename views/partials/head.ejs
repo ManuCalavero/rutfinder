@@ -112,12 +112,13 @@
 <% } else { %>
 <%# Web pública: friso, menú y pie (foot.ejs) %>
 <% const links = [['/#proposito', t('nav.what')], ['/sobre', t('nav.about')], ['/normas', t('nav.standards')], ['/blog', t('nav.blog')], ['/#contacto', t('nav.contact')]]; %>
-<a class="banner" href="/#contacto"><span class="banner-ico"><%- icon('box') %></span><%= t('banner.lead') %><span class="hide-sm"><%= t('banner.more') %></span><%= t('banner.end') %> <span class="banner-cta"><%= t('banner.cta') %><%- icon('next') %></span></a>
+<aside aria-label="<%= t('banner.label') %>"><a class="banner" href="/#contacto"><span class="banner-ico"><%- icon('box') %></span><%= t('banner.lead') %><span class="hide-sm"><%= t('banner.more') %></span><%= t('banner.end') %> <span class="banner-cta"><%= t('banner.cta') %><%- icon('next') %></span></a></aside>
+
 <header class="site-header">
   <div class="site-header-in">
     <a class="brand" href="/"><img src="/logo.png" alt="" width="26" height="26">RUTFinder</a>
     <nav class="site-nav" aria-label="<%= t('nav.main') %>">
-      <% links.forEach(([href, text]) => { %><a href="<%= href %>" <%- cur(path === href) %>><%= text %></a><% }) %>
+      <% links.forEach(([href, text]) => { %><a href="<%= href %>" <%- cur(path === href || (href === '/blog' && path.startsWith('/blog/'))) %>><%= text %></a><% }) %>
     </nav>
     <div class="site-actions">
       <a class="site-login" href="/login" <%- cur(path === '/login') %>><%= t('nav.login') %></a>

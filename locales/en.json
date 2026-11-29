@@ -25,7 +25,8 @@
     "lead": "Make or know of a RUTF",
     "more": " that isn't in the directory",
     "end": "?",
-    "cta": "Write to us"
+    "cta": "Write to us",
+    "label": "Notice"
   },
   "footer": {
     "claim1": "Every RUTF,",
