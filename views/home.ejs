@@ -98,6 +98,22 @@
   </div>
 </section>
 
+<%# Del blog: los tres artículos más recientes (content/blog/*.md). %>
+<% if (blogPosts.length) { %>
+<section class="section-wrap" id="blog" aria-labelledby="t-blog">
+  <div class="section-head section-head-row reveal">
+    <div>
+      <h2 id="t-blog"><%= t('blog.homeTitle') %></h2>
+      <p><%= t('blog.homeText') %></p>
+    </div>
+    <a class="btn btn-lg" href="/blog"><%= t('blog.all') %><%- icon('next') %></a>
+  </div>
+  <ul class="posts reveal" role="list">
+    <% blogPosts.slice(0, 3).forEach((p) => { %><li><%- include('partials/post-card', { p, level: 3 }) %></li><% }) %>
+  </ul>
+</section>
+<% } %>
+
 <section class="section-wrap" id="contacto" aria-labelledby="t-contacto">
   <div class="module contact reveal">
     <div class="contact-text">

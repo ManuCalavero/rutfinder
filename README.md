@@ -23,6 +23,24 @@ Las tablas se crean solas al arrancar. Entra con `ADMIN_EMAIL` / `ADMIN_PASSWORD
 3. Render pide `ADMIN_EMAIL` y `ADMIN_PASSWORD` (12 caracteres como mínimo). `SESSION_SECRET` y `DATABASE_URL` se rellenan solos.
 4. Cuando termine el despliegue, inicia sesión como admin y sube el Excel desde **Admin → Importar Excel**.
 
+## Publicar un artículo en el blog
+
+1. Crea `content/blog/<slug>.md`. El nombre del archivo es la URL: `que-es-rutf.md` → `/blog/que-es-rutf` (minúsculas, números y guiones).
+2. Empieza el archivo con esta cabecera y escribe debajo en Markdown (`##` para apartados, `**negrita**`, listas, tablas):
+
+   ```
+   ---
+   title: "Título del artículo"
+   excerpt: "Resumen de una o dos frases: sale en la portada, el pie y Google."
+   date: "2026-11-29"
+   keywords: "RUTF, desnutrición aguda"
+   ---
+   ```
+
+3. Sube el cambio a `main`. Render despliega y el artículo aparece en `/blog`, en la portada (los tres más recientes), en el pie (los cinco más recientes) y en `sitemap.xml`.
+
+No pongas `#` (título principal) en el texto: el título ya sale de `title`. Cita la fuente de cada dato (OMS, UNICEF, Codex): el público son ONG, gobiernos y nutricionistas.
+
 ## Cosas que conviene saber
 
 - El panel de administración está en `/admin`. No se enlaza desde la web pública y responde 404 a quien no sea administrador.

@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<%# Índice del blog. Artículos en content/blog/*.md (blog.js); textos de la página en locales/*.json (blog.*). %>
+<div class="blog">
+  <section class="section-head">
+    <h1><%= t('blog.heading') %></h1>
+    <p><%= t('blog.lead') %></p>
+  </section>
+  <% if (posts.length) { %>
+    <ul class="posts" role="list">
+      <% posts.forEach((p) => { %><li><%- include('partials/post-card', { p, level: 2 }) %></li><% }) %>
+    </ul>
+  <% } else { %>
+    <p class="muted"><%= t('blog.empty') %></p>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

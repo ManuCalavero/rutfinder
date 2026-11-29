@@ -13,6 +13,7 @@ const standards = require('./standards');
 const { compareProducts } = require('./compare');
 const { FEATURES, countryStats } = require('./world');
 const { LANGS, DEFAULT, COOKIE, T, pickLang } = require('./i18n');
+const blog = require('./blog');
 
 const PROD = process.env.NODE_ENV === 'production';
 // URL pública de la web (para canonical, Open Graph y sitemap). Si no se define, se usa la de la petición.
@@ -71,17 +72,21 @@ app.use((req, res, next) => {
   res.locals.esc = esc;
   res.locals.year = new Date().getFullYear();
   res.locals.siteUrl = siteUrl(req);
+  res.locals.blogPosts = blog.list(); // portada y pie de página
   next();
 });
 
 // ---------- SEO: páginas indexables, robots.txt y sitemap.xml ----------
 // Solo se indexa la web pública. Lo demás (zona de usuarios, panel, login, búsquedas) lleva noindex en head.ejs.
-app.locals.SEO_PATHS = ['/', '/sobre', '/normas', '/registro', '/privacidad', '/aviso-legal'];
+app.locals.SEO_PATHS = ['/', '/sobre', '/normas', '/registro', '/privacidad', '/aviso-legal', ...blog.paths()];
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /buscar\nDisallow: /idioma/\nAllow: /\n\nSitemap: ${siteUrl(req)}/sitemap.xml\n`);
 });
 app.get('/sitemap.xml', (req, res) => {
-  const urls = app.locals.SEO_PATHS.map((p) => `  <url><loc>${esc(siteUrl(req) + p)}</loc></url>`).join('\n');
+  const urls = app.locals.SEO_PATHS.map((p) => {
+    const post = p.startsWith('/blog/') && blog.get(p.slice(6));
+    return `  <url><loc>${esc(siteUrl(req) + p)}</loc>${post ? `<lastmod>${esc(post.date)}</lastmod>` : ''}</url>`;
+  }).join('\n');
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 });
 app.get('/idioma/:code', (req, res) => {
@@ -261,6 +266,17 @@ app.post('/contacto', contactLimiter, async (req, res) => {
 app.get('/sobre', async (req, res) => {
   const products = (await q('SELECT count(*)::int AS n FROM products WHERE NOT hidden')).rows[0].n;
   res.render('sobre', { title: req.t('about.title'), description: req.t('meta.about'), products, countries: (await listCountries()).length });
+});
+
+// Blog: artículos en content/blog/*.md (blog.js). Mismo diseño y tipografía que el resto de la web.
+app.get('/blog', (req, res) => {
+  res.render('blog', { title: req.t('blog.title'), description: req.t('blog.description'), posts: blog.list() });
+});
+app.get('/blog/:slug', (req, res) => {
+  const post = blog.get(req.params.slug);
+  if (!post) return notFound(res);
+  const more = blog.list().filter((p) => p.slug !== post.slug).slice(0, 3);
+  res.render('articulo', { title: post.title, description: post.excerpt, post, more });
 });
 
 // Política de privacidad y aviso legal: textos en locales/*.json (legalPages.*), datos del titular en LEGAL.

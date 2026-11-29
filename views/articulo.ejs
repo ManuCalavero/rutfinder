@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<%# Artículo del blog: una columna de lectura (máx. ~70 caracteres por línea). Contenido en content/blog/<slug>.md. %>
+<% const url = `${siteUrl}/blog/${post.slug}`;
+   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.excerpt, datePublished: post.date, dateModified: post.date, inLanguage: post.lang, keywords: post.keywords, mainEntityOfPage: url, image: `${siteUrl}/images/og-${post.lang}.jpg`, author: { '@type': 'Organization', name: 'RUTFinder', url: siteUrl }, publisher: { '@type': 'Organization', name: 'RUTFinder', logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.png` } } }; %>
+<%# Datos estructurados para Google (no es código ejecutable: la CSP no le afecta). %>
+<script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
+<article class="article"<%- post.lang !== lang ? ` lang="${esc(post.lang)}"` : '' %>>
+  <nav aria-label="<%= t('blog.breadcrumb') %>"><a class="back" href="/blog"><%- icon('back') %><%= t('blog.back') %></a></nav>
+  <header class="article-head">
+    <h1><%= post.title %></h1>
+    <p class="post-meta"><time datetime="<%= post.date %>"><%= longDate(post.date) %></time> · <%= t('blog.minutes', { n: post.minutes }) %></p>
+    <% if (post.excerpt) { %><p class="article-lead"><%= post.excerpt %></p><% } %>
+  </header>
+  <div class="prose">
+    <%- post.html %>
+  </div>
+</article>
+
+<aside class="article-cta module" aria-labelledby="t-cta">
+  <h2 id="t-cta"><%= t('blog.ctaTitle') %></h2>
+  <p><%= t('blog.ctaText') %></p>
+  <p class="actions">
+    <a class="btn btn-primary btn-lg" href="/"><%= t('blog.ctaSearch') %></a>
+    <a class="btn btn-lg" href="/registro"><%= t('nav.signup') %></a>
+  </p>
+</aside>
+
+<% if (more.length) { %>
+<section class="article-more" aria-labelledby="t-more">
+  <h2 id="t-more"><%= t('blog.more') %></h2>
+  <ul class="posts" role="list">
+    <% more.forEach((p) => { %><li><%- include('partials/post-card', { p, level: 3 }) %></li><% }) %>
+  </ul>
+</section>
+<% } %>
+<%- include('partials/foot') %>

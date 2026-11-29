@@ -1159,3 +1159,73 @@ input.is-valid:not(:focus) { border-color: #9fcfae; }
   .fcard-wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
   .fcard-wide .fcard-art { margin: 0 -32px 0 0; }
 }
+
+/* =====================================================================
+   Blog (/blog, /blog/:slug y bloque «Aprende sobre RUTF» de la portada).
+   Lectura cómoda con dislexia: Atkinson, 18px, interlineado 1.75, líneas de ~68 caracteres,
+   enlaces siempre subrayados y nada de texto justificado.
+   ===================================================================== */
+.blog { width: 100%; max-width: 1072px; margin: 0 auto; padding-top: 16px; }
+.section-head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; max-width: none; }
+.section-head-row > div { max-width: 720px; }
+
+.posts { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.post-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; transition: border-color 0.15s, box-shadow 0.15s; }
+.post-card:hover { border-color: #cfccc5; box-shadow: 0 6px 18px rgba(24, 24, 26, 0.06); }
+.post-card:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
+.post-meta { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.public .post-title { margin: 0 0 10px; font-size: 21px; line-height: 1.3; letter-spacing: 0; }
+.post-title a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: transparent; transition: text-decoration-color 0.15s; }
+.post-card:hover .post-title a { text-decoration-color: currentColor; }
+.post-title a:focus-visible { outline: none; }
+/* Toda la tarjeta es clicable sin repetir el enlace */
+.post-title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.post-excerpt { margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.post-more { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; font-size: 15px; font-weight: 600; color: var(--red-dark); }
+
+/* Artículo */
+.article { width: 100%; max-width: 720px; margin: 0 auto; padding-top: 16px; }
+.article-head { margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.public .article-head h1 { margin: 0 0 14px; font-size: clamp(32px, 6.4vw, 48px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+.article-lead { margin: 16px 0 0; font-size: 20px; line-height: 1.55; color: var(--ink); }
+
+.prose { font-size: 18px; line-height: 1.75; letter-spacing: 0.005em; word-spacing: 0.04em; }
+.prose > * { max-width: 68ch; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.1em; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li { margin-bottom: 0.4em; }
+.prose li::marker { color: var(--muted); }
+.public .prose h2 { margin: 2em 0 0.6em; font-size: 28px; line-height: 1.25; letter-spacing: 0; }
+.public .prose h3 { margin: 1.6em 0 0.5em; font-size: 22px; line-height: 1.3; }
+.prose h2 + h3 { margin-top: 0.8em; }
+.public .prose > :first-child { margin-top: 0; }
+.prose strong { font-weight: 700; }
+/* Enlaces: color de tinta (17:1) y subrayado rojo; el rojo como color de texto no llega a 7:1 sobre el lienzo */
+.prose a { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--ink); }
+.prose a:hover { text-decoration-thickness: 3px; }
+.prose blockquote { margin: 1.4em 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--red); color: var(--ink); }
+.prose hr { margin: 2.4em 0; border: 0; border-top: 1px solid var(--line); }
+.prose code { padding: 1px 6px; font-size: 0.9em; background: var(--hover); border-radius: 6px; }
+/* Tablas: desplazamiento propio en móvil para no romper la página */
+.prose table { display: block; max-width: 100%; margin: 1.4em 0; overflow-x: auto; font-size: 16px; line-height: 1.5; border-collapse: collapse; }
+.prose th, .prose td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.prose thead th { padding-top: 10px; padding-bottom: 10px; font-size: inherit; font-weight: 700; color: var(--ink); white-space: normal; background: var(--hover); border-top: 0; border-bottom: 2px solid #cfccc5; }
+
+.article-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 720px; margin: 56px auto 0; padding: 28px 24px; }
+.public .article-cta h2 { margin: 0; font-size: clamp(22px, 5vw, 28px); line-height: 1.2; }
+.article-cta p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.article-cta .actions { margin-top: 8px; }
+.article-more { width: 100%; max-width: 1072px; margin: 64px auto 0; }
+.public .article-more > h2 { margin: 0 0 20px; font-size: 24px; }
+
+@media (min-width: 720px) {
+  .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-card { padding: 28px; }
+}
+@media (min-width: 960px) {
+  .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .article-cta { padding: 36px 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-card, .post-title a { transition: none; }
+}

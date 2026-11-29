@@ -18,7 +18,8 @@
     "searchProducts": "Rechercher des produits",
     "sideTitle": "Il manque un RUTF ?",
     "sideText": "Suggérez-le, nous l'examinerons.",
-    "standards": "Normes RUTF"
+    "standards": "Normes RUTF",
+    "blog": "Blog"
   },
   "banner": {
     "lead": "Vous fabriquez ou connaissez un RUTF",
@@ -38,7 +39,8 @@
     "label": "Pied de page",
     "privacy": "Confidentialité",
     "legal": "Mentions légales",
-    "legalLabel": "Informations légales"
+    "legalLabel": "Informations légales",
+    "colBlog": "Blog"
   },
   "home": {
     "title": "Annuaire mondial des RUTF et aliments thérapeutiques",
@@ -554,5 +556,26 @@
     "why": "D’où viennent ces fourchettes ?",
     "empty": "Il n’y a pas encore de données pour comparer ce produit aux normes.",
     "coa": "Certificat d’analyse"
+  },
+  "blog": {
+    "title": "Blog : ATPE, malnutrition aiguë et nutrition thérapeutique",
+    "description": "Des guides clairs sur les ATPE, la malnutrition aiguë et le traitement nutritionnel pour ONG, gouvernements, nutritionnistes, universités et étudiants.",
+    "heading": "Blog",
+    "lead": "Des guides clairs sur les ATPE, la malnutrition aiguë et la nutrition thérapeutique, pour celles et ceux qui décident, achètent, soignent ou font de la recherche.",
+    "empty": "Aucun article pour le moment.",
+    "homeTitle": "Tout savoir sur les ATPE",
+    "homeText": "Des guides clairs sur les aliments thérapeutiques et la malnutrition aiguë, pour ONG, gouvernements, nutritionnistes et étudiants.",
+    "all": "Tous les articles",
+    "read": "Lire l’article",
+    "minutes": {
+      "one": "{n} min de lecture",
+      "other": "{n} min de lecture"
+    },
+    "breadcrumb": "Fil d’Ariane",
+    "back": "Blog",
+    "more": "Autres articles",
+    "ctaTitle": "Trouvez l’ATPE qu’il vous faut",
+    "ctaText": "Comparez composition, fabricants, pays et normes de tous les ATPE du monde, en un seul endroit.",
+    "ctaSearch": "Chercher dans l’annuaire"
   }
 }

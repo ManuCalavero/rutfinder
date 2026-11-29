@@ -1,0 +1,7 @@
+<%# Tarjeta de artículo (portada y blog). Todo el bloque es clicable; el enlace va en el título para lectores de pantalla. %>
+<article class="post-card"<%- p.lang !== lang ? ` lang="${esc(p.lang)}"` : '' %>>
+  <p class="post-meta"><time datetime="<%= p.date %>"><%= longDate(p.date) %></time> · <%= t('blog.minutes', { n: p.minutes }) %></p>
+  <h<%= level %> class="post-title"><a href="/blog/<%= p.slug %>"><%= p.title %></a></h<%= level %>>
+  <% if (p.excerpt) { %><p class="post-excerpt"><%= p.excerpt %></p><% } %>
+  <span class="post-more" aria-hidden="true"><%= t('blog.read') %><%- icon('next') %></span>
+</article>

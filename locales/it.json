@@ -18,7 +18,8 @@
     "searchProducts": "Cerca prodotti",
     "sideTitle": "Manca un RUTF?",
     "sideText": "Suggeriscilo e lo esamineremo.",
-    "standards": "Norme RUTF"
+    "standards": "Norme RUTF",
+    "blog": "Blog"
   },
   "banner": {
     "lead": "Produci o conosci un RUTF",
@@ -38,7 +39,8 @@
     "label": "Piè di pagina",
     "privacy": "Privacy",
     "legal": "Note legali",
-    "legalLabel": "Informazioni legali"
+    "legalLabel": "Informazioni legali",
+    "colBlog": "Blog"
   },
   "home": {
     "title": "Directory mondiale di RUTF e alimenti terapeutici",
@@ -554,5 +556,26 @@
     "why": "Da dove vengono questi intervalli?",
     "empty": "Non ci sono ancora dati per confrontare questo prodotto con le norme.",
     "coa": "Certificato di analisi"
+  },
+  "blog": {
+    "title": "Blog: RUTF, malnutrizione acuta e nutrizione terapeutica",
+    "description": "Guide chiare su RUTF, malnutrizione acuta e trattamento nutrizionale per ONG, governi, nutrizionisti, università e studenti.",
+    "heading": "Blog",
+    "lead": "Guide chiare su RUTF, malnutrizione acuta e nutrizione terapeutica, per chi decide, acquista, cura o fa ricerca.",
+    "empty": "Ancora nessun articolo.",
+    "homeTitle": "Scopri i RUTF",
+    "homeText": "Guide chiare sugli alimenti terapeutici e la malnutrizione acuta, per ONG, governi, nutrizionisti e studenti.",
+    "all": "Tutti gli articoli",
+    "read": "Leggi l’articolo",
+    "minutes": {
+      "one": "{n} min di lettura",
+      "other": "{n} min di lettura"
+    },
+    "breadcrumb": "Percorso di navigazione",
+    "back": "Blog",
+    "more": "Altri articoli",
+    "ctaTitle": "Trova il RUTF che ti serve",
+    "ctaText": "Confronta composizione, produttori, paesi e norme di tutti i RUTF del mondo, in un solo posto.",
+    "ctaSearch": "Cerca nella directory"
   }
 }
