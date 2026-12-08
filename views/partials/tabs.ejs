@@ -1,0 +1,10 @@
+<%# Fila de pestañas de la ficha (ver y editar). Recibe tabs [{ id, title, filled, total }] y label (nombre de la fila).
+    Con count(n, total) (panel) cada pestaña lleva un contador de campos con datos; sin él (ficha), solo las secciones
+    vacías se marcan con el texto empty. Va dentro de un .tabbed[data-tabs] junto a las secciones (id = tabs[].id).
+    Sin JavaScript son enlaces a las secciones; app.js (9) los convierte en pestañas. %>
+<% const count = locals.count, empty = locals.empty; %>
+<nav class="tab-strip" aria-label="<%= label %>">
+  <% tabs.forEach((g) => { %>
+    <a class="tab" href="#<%= g.id %>"><%- icon(g.id) %><span class="tab-label"><%= g.title %></span><% if (count) { %><span class="tab-count<%= g.filled ? '' : ' tab-count-0' %>" data-tab-count><span aria-hidden="true"><%= g.filled %>/<%= g.total %></span><span class="sr-only">, <%= count(g.filled, g.total) %></span></span><% } else if (!g.filled && empty) { %><span class="tab-count tab-count-0"><span class="sr-only">, </span><%= empty %></span><% } %></a>
+  <% }) %>
+</nav>

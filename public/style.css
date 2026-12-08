@@ -247,7 +247,6 @@ th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { opac
 .product-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 24px; }
 .product-head > div:first-child { flex: 1 1 480px; min-width: 0; }
 .product-head h1 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
-.product-layout { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 24px; align-items: start; }
 .sections { display: grid; gap: 12px; }
 .section { padding: 24px; scroll-margin-top: 16px; }
 .section h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 18px; }
@@ -266,18 +265,12 @@ th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { opac
 .kv tr:hover > * { background: none; }
 .kv th { padding-right: 16px; font-weight: 400; }
 .kv td { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.toc { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 2px; }
-.toc a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; font-size: 14px; font-weight: 500; color: var(--muted); border-radius: 8px; }
-.toc .icon { width: 17px; height: 17px; }
-.toc a:hover { color: var(--ink); background: var(--hover); }
-.toc .toc-empty { opacity: 0.55; }
 
-/* Formulario de producto (panel): nombre, secciones en pestañas y barra de guardar.
+/* Ficha de producto (ver y editar): secciones en pestañas (partials/tabs.ejs).
    Sin JavaScript las pestañas son una fila de enlaces y las secciones van seguidas. Con él (app.js pone .tabs-on),
-   pestañas y sección forman una sola tarjeta y la fila de pestañas se queda arriba al bajar por campos largos.
+   pestañas y sección forman una sola tarjeta y la fila de pestañas se queda arriba al bajar por secciones largas.
    Pestaña elegida: texto en tinta, icono rojo y subrayado (no solo el color). Contador: #4d4c48 sobre #edebe7, 7,2:1. */
-.edit-sections { display: grid; gap: 12px; }
-.edit-tabs { display: grid; gap: 12px; min-width: 0; container: edit-tabs / inline-size; }
+.tabbed { display: grid; gap: 12px; min-width: 0; container: tabbed / inline-size; }
 /* Si no caben todas, la fila se desliza; una sombra en el borde avisa de que hay más (fondos local + scroll) */
 .tab-strip { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: thin;
   background: linear-gradient(90deg, var(--canvas) 40%, rgba(244, 243, 240, 0)) left / 36px 100% no-repeat local, linear-gradient(270deg, var(--canvas) 40%, rgba(244, 243, 240, 0)) right / 36px 100% no-repeat local,
@@ -300,27 +293,29 @@ th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { opac
 .tabs-on .tab[aria-selected="true"] .icon { color: var(--red); }
 .tabs-on .tab[aria-selected="true"]::after { content: ""; position: absolute; right: 12px; bottom: 0; left: 12px; height: 3px; background: var(--red); border-radius: 3px 3px 0 0; }
 .tabs-on .tab[aria-selected="true"] .tab-count { color: var(--red-dark); background: var(--red-soft); box-shadow: none; }
+.tabs-on .tab[aria-selected="true"] .tab-count-0 { color: var(--muted); background: none; box-shadow: inset 0 0 0 1px var(--line); }
 /* La pestaña ya dice qué sección es: el titular de la sección queda para el lector de pantalla */
-.edit-tabs.tabs-on > .section { padding: 28px; background: none; border: 0; border-radius: 0; }
-.edit-tabs.tabs-on > .section > h2 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.edit-tabs.tabs-on > .std-form > .std-intro { margin-top: 0; }
+.tabbed.tabs-on > .section { padding: 28px; background: none; border: 0; border-radius: 0; }
+.tabbed.tabs-on > .section > h2 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tabbed.tabs-on > .std-form > .std-intro { margin-top: 0; }
+/* Al imprimir la ficha salen todas las secciones, con su titular */
+@media print {
+  .tabs-on .tab-strip { display: none; }
+  .tabbed.tabs-on > .section[hidden] { display: block !important; }
+  .tabbed.tabs-on > .section > h2 { position: static; width: auto; height: auto; margin-bottom: 20px; overflow: visible; clip-path: none; white-space: normal; }
+}
 .form-bar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 8px; padding: 16px 0; background: linear-gradient(rgba(244, 243, 240, 0), var(--canvas) 35%); }
 /* Sin sitio para todas con icono: fuera iconos (la etiqueta basta) */
-@container edit-tabs (max-width: 1119px) {
+@container tabbed (max-width: 1119px) {
   .tab .icon { display: none; }
 }
 @media (max-width: 820px) {
   .app .tabs-on .tab-strip { top: 60px; padding: 4px 4px 0; }
-  .edit-tabs.tabs-on > .section { padding: 20px 16px; }
+  .tabbed.tabs-on > .section { padding: 20px 16px; }
 }
 
 @media (max-width: 1100px) {
   .dash { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 960px) {
-  .product-layout { grid-template-columns: 1fr; }
-  .toc { display: none; }
 }
 
 @media (max-width: 820px) {
@@ -771,9 +766,8 @@ body.public { --grid-line: #e4def1; background: linear-gradient(var(--grid-line)
 .topbar .account > summary > .icon { color: var(--muted); }
 .app .content { width: 100%; max-width: 1280px; padding: 8px 32px 64px; }
 .topbar .lang-btn { height: 40px; padding: 0 12px; border-radius: 12px; }
-/* La barra superior es fija: las anclas, el índice de la ficha y los nombres del comparador quedan por debajo */
+/* La barra superior es fija: las anclas, las pestañas de la ficha y los nombres del comparador quedan por debajo */
 html:has(> body.app) { scroll-padding-top: 84px; }
-.app .toc { top: 84px; }
 .app .cmp-head { top: 68px; }
 
 /* Cabeceras, tarjetas, tablas y botones del panel */

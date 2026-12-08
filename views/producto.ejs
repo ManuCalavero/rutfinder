@@ -30,33 +30,35 @@
     <div class="box blankslate"><p><%= t('noData') %>.</p></div>
   </div>
 <% } else { %>
-<div class="product-layout">
-  <div class="sections">
-    <%- include('partials/standards', { std, unicef, specs }) %>
-    <% groups.forEach((g) => { %>
-      <section class="box section" id="<%= g.id %>" aria-labelledby="t-<%= g.id %>">
-        <h2 id="t-<%= g.id %>"><%- icon(g.id) %><%= g.title %></h2>
-        <% if (g.filled) { %>
-          <div class="fields">
-            <% g.items.filter((i) => i.value).forEach((i) => { const { value, estimated: est } = readEstimated(i.value); const rows = kvRows(value); %>
-              <div class="field<%= i.half ? ' field-half' : '' %>">
-                <h3><%= i.label %><% if (est) { %> <span class="badge"><%= t('product.estimated') %></span><% } %></h3>
-                <% if (rows) { %>
-                  <table class="kv"><tbody>
-                    <% rows.forEach(([k, v]) => { %><tr><th scope="row"><%= k %></th><td><%- linkify(v) %></td></tr><% }) %>
-                  </tbody></table>
-                <% } else { %>
-                  <div class="field-value"><%- linkify(value) %></div>
-                <% } %>
-              </div>
-            <% }) %>
-          </div>
-        <% } %>
-        <% if (g.empty.length) { %><p class="empty-note"><%= t('noData') %>: <%= g.empty.join(', ') %></p><% } %>
-      </section>
-    <% }) %>
-  </div>
-  <%- include('partials/toc', { groups: [{ id: 'standards', title: t('standards.section'), filled: std.hasData || unicef.approved }, ...groups] }) %>
+<%# Secciones en pestañas, como en el formulario del panel: sin JavaScript, enlaces y secciones seguidas.
+    Aquí sin contador (en Normas, «7/12» se leería como «cumple 7 de 12»): solo se marcan las secciones vacías. %>
+<% const tabs = [{ id: 'standards', title: t('standards.section'), filled: std.hasData || unicef.approved },
+     ...groups.map((g) => ({ id: g.id, title: g.title, filled: g.filled }))]; %>
+<div class="tabbed" data-tabs>
+  <%- include('partials/tabs', { tabs, label: t('product.sections'), empty: t('noData') }) %>
+  <%- include('partials/standards', { std, unicef, specs }) %>
+  <% groups.forEach((g) => { %>
+    <section class="box section" id="<%= g.id %>" aria-labelledby="t-<%= g.id %>">
+      <h2 id="t-<%= g.id %>"><%- icon(g.id) %><%= g.title %></h2>
+      <% if (g.filled) { %>
+        <div class="fields">
+          <% g.items.filter((i) => i.value).forEach((i) => { const { value, estimated: est } = readEstimated(i.value); const rows = kvRows(value); %>
+            <div class="field<%= i.half ? ' field-half' : '' %>">
+              <h3><%= i.label %><% if (est) { %> <span class="badge"><%= t('product.estimated') %></span><% } %></h3>
+              <% if (rows) { %>
+                <table class="kv"><tbody>
+                  <% rows.forEach(([k, v]) => { %><tr><th scope="row"><%= k %></th><td><%- linkify(v) %></td></tr><% }) %>
+                </tbody></table>
+              <% } else { %>
+                <div class="field-value"><%- linkify(value) %></div>
+              <% } %>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+      <% if (g.empty.length) { %><p class="empty-note"><%= t('noData') %>: <%= g.empty.join(', ') %></p><% } %>
+    </section>
+  <% }) %>
 </div>
 <% } %>
 <%- include('partials/foot') %>
