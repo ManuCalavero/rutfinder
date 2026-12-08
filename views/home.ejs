@@ -23,22 +23,31 @@
     <h2 id="t-proposito"><%= t('home.sectionTitle') %></h2>
     <p><%= t('home.sectionText') %></p>
   </div>
-  <%# Tres tarjetas altas: icono arriba, una pieza de interfaz que ilustra la idea en medio (decorativa) y título y texto abajo. %>
-  <div class="features">
-    <article class="fcard reveal">
-      <span class="fcard-logo"><%- icon('swap') %></span>
-      <div class="fcard-art" aria-hidden="true">
+  <%# Cuatro franjas: texto a un lado y, al otro, una pieza de interfaz que ilustra la idea (decorativa, aria-hidden).
+      En escritorio los lados se alternan; el orden del HTML (texto primero) no cambia, así que el lector de pantalla
+      lee siempre igual. La última, las normas, va en violeta: es lo que más nos diferencia. %>
+  <div class="bands">
+    <article class="band reveal">
+      <div class="band-text">
+        <p class="band-kicker"><span class="band-ico"><%- icon('swap') %></span><%= t('home.f1Kicker') %></p>
+        <h3><%= t('home.f1Title') %></h3>
+        <p><%= t('home.f1Text') %></p>
+      </div>
+      <div class="band-stage" aria-hidden="true">
         <div class="art-code">
           <p class="art-code-head">RUTF A <span>⇄</span> RUTF B</p>
           <% ['nutrition', 'production', 'impact', 'evidence'].forEach((g) => { %><p><span class="art-check">✓</span><%= t(`groups.${g}`) %></p><% }) %>
         </div>
       </div>
-      <div class="fcard-text"><h3><%= t('home.f1Title') %></h3><p><%= t('home.f1Text') %></p></div>
     </article>
 
-    <article class="fcard reveal">
-      <span class="fcard-logo"><%- icon('link') %></span>
-      <div class="fcard-art" aria-hidden="true">
+    <article class="band band-flip reveal">
+      <div class="band-text">
+        <p class="band-kicker"><span class="band-ico"><%- icon('link') %></span><%= t('home.f2Kicker') %></p>
+        <h3><%= t('home.f2Title') %></h3>
+        <p><%= t('home.f2Text') %></p>
+      </div>
+      <div class="band-stage" aria-hidden="true">
         <div class="art-stack">
           <p class="art-pill"><%- icon('globe') %><%- icon('evidence') %><span><%= t('home.mock.sources') %></span><%- icon('down') %></p>
           <ul class="art-list">
@@ -49,12 +58,15 @@
           </ul>
         </div>
       </div>
-      <div class="fcard-text"><h3><%= t('home.f2Title') %></h3><p><%= t('home.f2Text') %></p></div>
     </article>
 
-    <article class="fcard reveal">
-      <span class="fcard-logo"><%- icon('users') %></span>
-      <div class="fcard-art" aria-hidden="true">
+    <article class="band reveal">
+      <div class="band-text">
+        <p class="band-kicker"><span class="band-ico"><%- icon('users') %></span><%= t('home.f3Kicker') %></p>
+        <h3><%= t('home.f3Title') %></h3>
+        <p><%= t('home.f3Text') %></p>
+      </div>
+      <div class="band-stage" aria-hidden="true">
         <div class="art-stack art-stack-wide">
           <p class="art-input"><%- icon('plus') %><span><%= t('signup.organization') %>…</span></p>
           <ul class="art-menu">
@@ -66,21 +78,21 @@
           </ul>
         </div>
       </div>
-      <div class="fcard-text"><h3><%= t('home.f3Title') %></h3><p><%= t('home.f3Text') %></p></div>
     </article>
 
-    <%# Tarjeta ancha: el semáforo de normas (standards.js). Normas en texto, sin logos: sus emblemas no se pueden usar sin permiso. %>
-    <article class="fcard fcard-wide reveal">
-      <div class="fcard-main">
-        <span class="fcard-logo"><%- icon('standards') %></span>
-        <div class="fcard-text"><h3><%= t('home.f4Title') %></h3><p><%= t('home.f4Text') %></p></div>
+    <%# Franja violeta: el semáforo de normas (standards.js). Normas en texto, sin logos: sus emblemas no se pueden usar sin permiso. %>
+    <article class="band band-flip band-norms reveal">
+      <div class="band-text">
+        <p class="band-kicker"><span class="band-ico"><%- icon('standards') %></span><%= t('home.f4Kicker') %></p>
+        <h3><%= t('home.f4Title') %></h3>
+        <p><%= t('home.f4Text') %></p>
         <ul class="norm-list" aria-label="<%= t('home.f4NormsLabel') %>">
           <% t('home.f4Norms').forEach((n) => { %><li><%- icon('evidence') %><%= n %></li><% }) %>
         </ul>
-        <p class="fcard-more"><a class="link" href="/normas"><%= t('home.f4Link') %></a><%- icon('next') %></p>
-        <p class="fcard-note"><%= t('home.f4Note') %></p>
+        <p class="band-more"><a class="link" href="/normas"><%= t('home.f4Link') %></a><%- icon('next') %></p>
+        <p class="band-note"><%= t('home.f4Note') %></p>
       </div>
-      <div class="fcard-art" aria-hidden="true">
+      <div class="band-stage" aria-hidden="true">
         <div class="art-std">
           <div class="art-std-tile">
             <p><%= t('standards.groups.composition') %></p>
@@ -97,6 +109,40 @@
     </article>
   </div>
 </section>
+
+<%# Mapa gancho: un punto por país productor, todos iguales, sin cifras ni nombres. El detalle está dentro (/productos, vista de mapa).
+    Texto y botón arriba, mapa a todo el ancho debajo. Los puntos aparecen al llegar al mapa (app.js) y laten dos veces:
+    menos de 5 s de movimiento (WCAG 2.2.2) y nada si el sistema pide menos movimiento. %>
+<% if (pins.length) { %>
+<section class="section-wrap" id="mapa" aria-labelledby="t-mapa">
+  <div class="module home-map reveal">
+    <div class="home-map-head">
+      <div class="home-map-text">
+        <span class="tint tint-red"><%- icon('globe') %></span>
+        <h2 id="t-mapa"><%= t('home.mapTitle') %></h2>
+        <p><%= t('home.mapText') %></p>
+      </div>
+      <div class="home-map-cta">
+        <a class="btn btn-primary btn-lg" href="/registro"><%= t('home.mapCta') %><%- icon('next') %></a>
+        <p class="home-map-login"><%= t('home.mapHave') %> <a class="link" href="/login"><%= t('nav.login') %></a></p>
+      </div>
+    </div>
+    <%# Recorte para móvil: la franja entre el primer y el último punto (más 60 de margen, en el lienzo de 960),
+        centrada y con un máximo de 1,6×. Sale de los puntos reales, así que ninguno se queda fuera. %>
+    <% const xs = pins.map((p) => p.x), lo = Math.max(0, Math.min(...xs) - 60), hi = Math.min(960, Math.max(...xs) + 60);
+       const zoom = Math.min(1.6, 960 / (hi - lo)), start = (lo + hi) / 2 - 960 / zoom / 2;
+       const shift = Math.max(0, Math.min(start / 960 * zoom, zoom - 1)); %>
+    <div class="home-map-frame">
+      <div class="home-map-art" style="--zoom: <%= zoom.toFixed(3) %>; --shift: <%= shift.toFixed(3) %>">
+        <img src="/mapa-mundo.svg" width="960" height="424" alt="" loading="lazy" decoding="async">
+        <svg class="pins" viewBox="0 0 960 424" style="--n: <%= pins.length %>" role="img" aria-label="<%= t('home.mapLabel') %>">
+          <% pins.forEach(({ x, y }, i) => { %><circle class="pin-halo" cx="<%= x %>" cy="<%= y %>" r="15" style="--i: <%= i %>"/><circle class="pin-dot" cx="<%= x %>" cy="<%= y %>" r="7.5" style="--i: <%= i %>"/><% }) %>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
 
 <%# Del blog: los tres artículos más recientes (content/blog/*.md). %>
 <% if (blogPosts.length) { %>

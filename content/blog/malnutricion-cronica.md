@@ -19,7 +19,7 @@ Los **primeros 1000 días**, desde el embarazo hasta los dos años, son la etapa
 
 ## Diferencias con la desnutrición aguda
 
-| | Aguda (emaciación) | Crónica (retraso del crecimiento) |
+| Aspecto | Aguda (emaciación) | Crónica (retraso del crecimiento) |
 |---|---|---|
 | Qué refleja | Pérdida reciente de peso | Falta de crecimiento acumulada |
 | Indicador | Peso para la talla, perímetro braquial | Talla para la edad |

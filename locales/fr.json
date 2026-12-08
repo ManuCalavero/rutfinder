@@ -40,6 +40,7 @@
     "label": "Pied de page",
     "privacy": "Confidentialité",
     "legal": "Mentions légales",
+    "accessibility": "Accessibilité",
     "legalLabel": "Informations légales",
     "colBlog": "Blog"
   },
@@ -59,10 +60,13 @@
     ],
     "sectionTitle": "Moins de recherche. De meilleures décisions.",
     "sectionText": "RUTFinder réunit les aliments thérapeutiques prêts à l'emploi fabriqués dans le monde, avec leurs données et leurs sources.",
+    "f1Kicker": "Comparateur",
     "f1Title": "Tous les produits, comparables.",
     "f1Text": "Composition, ingrédients, producteur et coût, au même format sur chaque fiche.",
+    "f2Kicker": "Sources",
     "f2Title": "Des données sourcées.",
     "f2Text": "Chaque donnée renvoie à son origine. Si elle est inconnue, la fiche l'indique.",
+    "f3Kicker": "Accès vérifié",
     "f3Title": "Pour celles et ceux qui traitent la malnutrition.",
     "f3Text": "ONG, équipes de nutrition et professionnels de santé. Une personne de l'équipe examine chaque demande.",
     "contactTitle": "Écrivez-nous, on vous lit.",
@@ -83,6 +87,7 @@
       "org2": "Équipe de nutrition",
       "org3": "Professionnel de santé"
     },
+    "f4Kicker": "Normes officielles",
     "f4Title": "Comparé aux normes officielles.",
     "f4Text": "Chaque fiche compare ses données aux normes du Codex et de l’UNICEF : ce qui est dans la fourchette, ce qui ne l’est pas et ce qui reste inconnu.",
     "f4NormsLabel": "Normes de référence",
@@ -92,7 +97,12 @@
       "OMS · Ligne directrice 2023 sur l’émaciation"
     ],
     "f4Link": "Voir les normes et les fourchettes",
-    "f4Note": "Une aide fondée sur les données du fabricant, pas une certification."
+    "f4Note": "Une aide fondée sur les données du fabricant, pas une certification.",
+    "mapTitle": "Il y a des RUTF plus près que vous ne le pensez.",
+    "mapText": "Chaque point est un pays où au moins un produit de l'annuaire est fabriqué. Demandez un accès pour voir lesquels, qui les fabrique et comment ils se comparent.",
+    "mapCta": "Voir ce qu'il y a dans chaque pays",
+    "mapHave": "Vous avez déjà un compte ?",
+    "mapLabel": "Carte du monde avec un point sur chaque pays où un produit de l'annuaire est fabriqué"
   },
   "signup": {
     "show": "Afficher le mot de passe",
@@ -578,5 +588,101 @@
     "ctaTitle": "Trouvez l’ATPE qu’il vous faut",
     "ctaText": "Comparez composition, fabricants, pays et normes de tous les ATPE du monde, en un seul endroit.",
     "ctaSearch": "Chercher dans l’annuaire"
+  },
+  "a11y": {
+    "title": "Accessibilité",
+    "description": "Comment nous rendons RUTFinder accessible : nous visons le niveau AAA des WCAG 2.2, avec la police Atkinson Hyperlegible Next, un contraste de 7:1 et quatre langues.",
+    "kicker": "Déclaration d’accessibilité",
+    "h1": "Nous visons la meilleure note en accessibilité.",
+    "intro": "RUTFinder est consulté par des équipes d’ONG, des gouvernements, des professionnels de santé et des étudiants du monde entier. Certains lisent avec une basse vision ou un lecteur d’écran, d’autres naviguent uniquement au clavier, depuis un mobile ou dans une langue qui n’est pas la leur. C’est pourquoi nous concevons pour le niveau le plus exigeant des règles internationales d’accessibilité du web : le niveau AAA des WCAG 2.2.",
+    "updated": "Dernière révision : {date}",
+    "statsLabel": "L’accessibilité de RUTFinder en chiffres",
+    "stats": [
+      [
+        "Niveau visé (WCAG 2.2)",
+        "AAA"
+      ],
+      [
+        "Contraste minimal du texte",
+        "7:1"
+      ],
+      [
+        "Langues",
+        "4"
+      ],
+      [
+        "Erreurs aux tests automatiques",
+        "0"
+      ]
+    ],
+    "typeKicker": "Typographie",
+    "typeTitle": "Une police conçue pour lire avec une basse vision.",
+    "typeText": [
+      "Tout le texte du site utilise Atkinson Hyperlegible Next, une police du Braille Institute créée pour les personnes malvoyantes. La première version date de 2019 ; l’actuelle, de 2025, compte sept graisses et couvre plus de 150 langues.",
+      "Elle accentue les différences entre les caractères faciles à confondre, pour que chacun se reconnaisse seul. C’est essentiel sur un site plein de chiffres : kilocalories, pourcentages, codes de normes.",
+      "Nous la servons depuis notre propre serveur, sans appel à des tiers. Seule la marque RUTFinder utilise d’autres polices."
+    ],
+    "typeSamples": [
+      [
+        "Il1",
+        "I majuscule, l minuscule et le chiffre un"
+      ],
+      [
+        "O0",
+        "O majuscule et le chiffre zéro, barré"
+      ]
+    ],
+    "langKicker": "Langues",
+    "langTitle": "Quatre langues, bien balisées.",
+    "langText": [
+      "Le site public et l’espace membres sont disponibles en espagnol, anglais, français et italien. La première fois, nous utilisons la langue de votre navigateur ; si vous en choisissez une autre dans le menu, nous la mémorisons dans ce navigateur.",
+      "Chaque page déclare sa langue, tout comme les textes rédigés dans une autre (par exemple un article du blog en espagnol), pour que les lecteurs d’écran prononcent correctement chaque mot."
+    ],
+    "langLabel": "Changer de langue",
+    "doTitle": "Sur chaque page",
+    "doText": "Ce que nous soignons pour que personne ne reste à l’écart.",
+    "do": [
+      {
+        "title": "Contraste élevé",
+        "text": "Tout le texte présente un contraste d’au moins 7:1 avec son fond, le niveau AAA. C’est pourquoi le rouge des boutons est plus foncé que celui du logo."
+      },
+      {
+        "title": "Clavier",
+        "text": "Tout s’utilise sans souris : un lien pour aller au contenu, un ordre de tabulation logique et un focus toujours visible."
+      },
+      {
+        "title": "Lecteurs d’écran",
+        "text": "Titres dans l’ordre, zones de page nommées, formulaires avec étiquettes et messages d’erreur annoncés, images avec texte alternatif ou marquées comme décoratives."
+      },
+      {
+        "title": "Moins de mouvement",
+        "text": "Si votre système demande de réduire les animations, rien n’est animé. Et aucune animation ne dure plus de cinq secondes."
+      },
+      {
+        "title": "Zoom et mobile",
+        "text": "Vous pouvez agrandir le texte à 200 % et la page à 400 % sans perdre de contenu ni faire défiler horizontalement."
+      },
+      {
+        "title": "Lecture confortable",
+        "text": "Des lignes d’environ 70 caractères, un interlignage généreux et un texte aligné à gauche, jamais justifié. Cela aide tout le monde, y compris les personnes dyslexiques."
+      }
+    ],
+    "checkTitle": "Comment nous le vérifions",
+    "checkText": [
+      "Nous suivons les Règles pour l’accessibilité des contenus Web (WCAG) 2.2, la référence internationale du W3C.",
+      "Avant de publier une modification de design, nous lançons axe-core, un outil de tests automatiques, avec toutes ses règles WCAG 2.0, 2.1 et 2.2 de niveaux A, AA et AAA. Nous le faisons sur les pages publiques, dans les quatre langues, sur ordinateur et sur mobile.",
+      "Les outils automatiques ne détectent pas tout : nous vérifions donc aussi l’usage au clavier, le zoom et l’ordre de lecture."
+    ],
+    "checkDate": "La dernière révision, le {date}, n’a relevé aucune erreur.",
+    "wcagLink": "Règles WCAG 2.2 du W3C (en anglais)",
+    "limitsTitle": "Limites connues",
+    "limits": [
+      "L’espace membres (recherche, fiches, comparateur et carte) utilise les mêmes composants et critères, mais n’a pas encore fait l’objet d’une révision complète. Elle est en cours.",
+      "De nombreux documents cités comme sources (rapports techniques, articles scientifiques, fiches de fabricants) appartiennent à des tiers, souvent en PDF. Leur accessibilité ne dépend pas de nous."
+    ],
+    "contactTitle": "Vous rencontrez un obstacle ?",
+    "contactText": "Si quelque chose vous empêche d’utiliser RUTFinder, dites-le-nous via le formulaire de contact : sur quelle page vous étiez et ce qui n’a pas fonctionné. Nous l’examinerons et vous répondrons par e-mail.",
+    "contactEmail": "Vous pouvez aussi écrire à {email}.",
+    "contactCta": "Aller au formulaire de contact"
   }
 }

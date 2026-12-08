@@ -1,6 +1,8 @@
-<%# Selector de idioma. up: true -> el menú se abre hacia arriba (en el pie). %>
+<%# Selector de idioma. up: true -> el menú se abre hacia arriba (en el pie).
+    El nombre accesible empieza por el texto visible («ES», «Español») y sigue con una ayuda solo para lectores de pantalla
+    (WCAG 2.5.3: quien usa control por voz puede decir lo que ve). %>
 <details class="dropdown lang<%= locals.up ? ' lang-up' : '' %>">
-  <summary class="lang-btn" aria-label="<%= t('nav.language') %>: <%= langs[lang].name %>"><%- icon('globe') %><span><%= locals.up ? langs[lang].name : lang.toUpperCase() %></span><%- icon('down') %></summary>
+  <summary class="lang-btn"><%- icon('globe') %><span><%= locals.up ? langs[lang].name : lang.toUpperCase() %></span><span class="sr-only"><%= locals.up ? ` (${t('nav.language')})` : ` (${t('nav.language')}: ${langs[lang].name})` %></span><%- icon('down') %></summary>
   <nav class="dropdown-panel menu lang-menu" aria-label="<%= t('nav.language') %>">
     <% Object.entries(langs).forEach(([code, l]) => { %><a href="<%= langHref(code) %>" hreflang="<%= code %>" lang="<%= code %>" <%- code === lang ? 'aria-current="true"' : '' %>><%= l.name %><% if (code === lang) { %><%- icon('check') %><% } %></a><% }) %>
   </nav>

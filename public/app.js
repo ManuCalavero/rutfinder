@@ -1,4 +1,4 @@
-// Único JavaScript de la app. Todo funciona sin él; solo mejora cuatro cosas:
+// Único JavaScript de la app. Todo funciona sin él; solo mejora estas cosas:
 // 1) Los menús desplegables se cierran al hacer clic fuera o al pulsar Escape.
 // 2) Con sesión iniciada (panel y zona de usuarios), ⌘K / Ctrl+K lleva al buscador.
 // 3) Las tablas se ordenan pulsando la cabecera de una columna.
@@ -6,6 +6,7 @@
 // 5) Formularios: botón de ver/ocultar contraseña y mensajes de error bajo cada campo.
 // 6) Semáforo de normas (formulario del panel): el estado de cada valor se recalcula al escribir.
 // 7) Tablas con desplazamiento horizontal: se pueden enfocar y mover con el teclado (WCAG 2.1.1).
+// 8) Mapa de la portada: los puntos aparecen al llegar a él (si el sistema no pide menos movimiento).
 // Se carga con defer: el DOM ya está listo cuando se ejecuta.
 (() => {
   // Tablas anchas: si no caben, el contenedor recibe foco (flechas para desplazar) y se nombra
@@ -192,4 +193,17 @@
       });
     });
   });
+
+  // Mapa de la portada: los puntos aparecen al llegar a él y laten dos veces (CSS: .pins-wait / .pins-go).
+  // Solo si el sistema no pide menos movimiento; sin JavaScript, los puntos se ven quietos desde el principio.
+  const pins = document.querySelector('.home-map .pins');
+  if (pins && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    pins.classList.add('pins-wait');
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      pins.classList.replace('pins-wait', 'pins-go');
+      io.disconnect();
+    }, { threshold: 0.4 });
+    io.observe(pins);
+  }
 })();

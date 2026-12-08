@@ -65,4 +65,10 @@ function countryStats(rows) {
     .sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
 }
 
-module.exports = { FEATURES, countryStats };
+// Mapa base como archivo aparte para la portada: se cachea en el navegador y no engorda el HTML de cada visita.
+const WORLD_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424">'
+  + '<g fill="#e6e3dd" stroke="#ffffff" stroke-width="0.5">'
+  + FEATURES.map((f) => `<path d="${f.d}"/>`).join('')
+  + '</g></svg>';
+
+module.exports = { FEATURES, countryStats, WORLD_SVG };

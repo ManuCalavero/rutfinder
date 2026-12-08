@@ -70,7 +70,7 @@ Las **normas mínimas de Esfera** (Sphere) para el tratamiento de la desnutrici�
 
 ## Aguda y crónica no son lo mismo
 
-| | Desnutrición aguda | Desnutrición crónica |
+| Aspecto | Desnutrición aguda | Desnutrición crónica |
 |---|---|---|
 | Qué refleja | Pérdida reciente de peso | Retraso del crecimiento acumulado |
 | Indicador | Peso para la talla, perímetro braquial | Talla para la edad |

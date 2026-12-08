@@ -11,7 +11,7 @@ const { pool, q, init, getFields, findProducts, listCountries, readFilters } = r
 const { groupFields, badges, BADGE_KINDS, typeLabel, firstUrl, kvRows, readEstimated, unicefInfo } = require('./fields');
 const standards = require('./standards');
 const { compareProducts } = require('./compare');
-const { FEATURES, countryStats } = require('./world');
+const { FEATURES, countryStats, WORLD_SVG } = require('./world');
 const { LANGS, DEFAULT, COOKIE, T, pickLang } = require('./i18n');
 const blog = require('./blog');
 
@@ -26,6 +26,7 @@ const LEGAL = {
   email: process.env.LEGAL_EMAIL || '',
 };
 const LEGAL_UPDATED = '2026-11-15'; // cámbialo cuando cambie el texto de las páginas legales
+const A11Y_REVIEWED = '2026-12-08'; // fecha de la última auditoría de accesibilidad (axe-core, WCAG A/AA/AAA): cámbiala al repetirla
 if (!process.env.DATABASE_URL || (process.env.SESSION_SECRET || '').length < 32) {
   console.error('Faltan variables de entorno: DATABASE_URL y SESSION_SECRET (mínimo 32 caracteres). Mira .env.example.');
   process.exit(1);
@@ -41,6 +42,9 @@ app.use(helmet({
   contentSecurityPolicy: { directives: { upgradeInsecureRequests: PROD ? [] : null } },
 }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/mapa-mundo.svg', (req, res) => {
+  res.type('image/svg+xml').set('Cache-Control', 'public, max-age=604800').send(WORLD_SVG);
+});
 
 // ---------- Idioma (va antes que todo lo demás: hasta las páginas de error salen traducidas) ----------
 const setLang = (req, res, lang) => {
@@ -78,7 +82,7 @@ app.use((req, res, next) => {
 
 // ---------- SEO: páginas indexables, robots.txt y sitemap.xml ----------
 // Solo se indexa la web pública. Lo demás (zona de usuarios, panel, login, búsquedas) lleva noindex en head.ejs.
-app.locals.SEO_PATHS = ['/', '/sobre', '/normas', '/registro', '/privacidad', '/aviso-legal', ...blog.paths()];
+app.locals.SEO_PATHS = ['/', '/sobre', '/normas', '/registro', '/privacidad', '/aviso-legal', '/accesibilidad', ...blog.paths()];
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /buscar\nDisallow: /idioma/\nAllow: /\n\nSitemap: ${siteUrl(req)}/sitemap.xml\n`);
 });
@@ -171,6 +175,14 @@ const ICONS = {
   standards: 'M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 005 0zM19 7l-2.5 6a2.5 2.5 0 005 0z',
   x: 'M7 7l10 10M17 7L7 17',
   minus: 'M6 12h12',
+  // Página de accesibilidad
+  keyboard: 'M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1zM7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M8 14h8',
+  contrast: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 3v18M12 7.5h6.5M12 12h9M12 16.5h6.5',
+  zoom: 'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4M11 8v6M8 11h6',
+  motion: 'M12 21a9 9 0 100-18 9 9 0 000 18zM10 9v6M14 9v6',
+  type: 'M5 19l6-14h2l6 14M8 14h8',
+  speaker: 'M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 010 6M19 6.5a7.5 7.5 0 010 11',
+  lines: 'M4 6h16M4 10h16M4 14h16M4 18h10',
   arrow: 'M5 12h14M13 6l6 6-6 6',
 };
 app.locals.icon = (name) => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg>`;
@@ -237,13 +249,23 @@ const suggestLimiter = limiter();
 const contactLimiter = limiter();
 const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString('hex'), 12);
 
-const renderHome = (res, contact = {}) => res.render('home', { title: res.locals.t('home.title'), contact: { values: {}, error: null, sent: false, ...contact } });
+// Mapa de la portada: solo dónde hay productos, sin cuántos ni cuáles; ordenados por posición para no delatar cuál tiene más.
+async function homePins() {
+  const { rows } = await q(`SELECT id, data->>'Production location' AS location FROM products WHERE NOT hidden`);
+  return countryStats(rows).filter((c) => c.feature && c.feature.center).map((c) => c.feature.center).sort((a, b) => a.x - b.x);
+}
 
-app.get('/', (req, res) => {
+const renderHome = async (res, contact = {}) => res.render('home', {
+  title: res.locals.t('home.title'),
+  contact: { values: {}, error: null, sent: false, ...contact },
+  pins: await homePins(),
+});
+
+app.get('/', async (req, res) => {
   if (req.user) return res.redirect(homeOf(req.user));
   const sent = Boolean(req.session.contactSent);
   delete req.session.contactSent;
-  renderHome(res, { sent });
+  await renderHome(res, { sent });
 });
 
 // Formulario de contacto de la portada: lo lee un administrador en /admin/mensajes.
@@ -288,6 +310,11 @@ for (const [route, key] of [['/privacidad', 'privacy'], ['/aviso-legal', 'legal'
 }
 
 // Normas y guías oficiales sobre RUTF, con los rangos que usa el semáforo de las fichas (standards.js).
+// Declaración de accesibilidad: textos en locales/*.json (a11y.*); fecha de la última revisión en A11Y_REVIEWED.
+app.get('/accesibilidad', (req, res) => res.render('accesibilidad', {
+  title: req.t('a11y.title'), description: req.t('a11y.description'), reviewed: A11Y_REVIEWED, email: LEGAL.email,
+}));
+
 app.get('/normas', (req, res) => res.render('normas', {
   title: req.t('standards.title'), description: req.t('meta.standards'),
   checks: standards.CHECKS, guides: standards.GUIDES, reviewed: standards.REVIEWED,

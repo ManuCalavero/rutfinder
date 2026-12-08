@@ -40,6 +40,7 @@
     "label": "Footer",
     "privacy": "Privacy",
     "legal": "Legal notice",
+    "accessibility": "Accessibility",
     "legalLabel": "Legal information",
     "colBlog": "Blog"
   },
@@ -59,10 +60,13 @@
     ],
     "sectionTitle": "Less searching. Better decisions.",
     "sectionText": "RUTFinder brings together the ready-to-use therapeutic foods made around the world, with their data and their sources.",
+    "f1Kicker": "Compare",
     "f1Title": "Every product, comparable.",
     "f1Text": "Composition, ingredients, producer and cost, in the same format on every product sheet.",
+    "f2Kicker": "Sources",
     "f2Title": "Data with a source.",
     "f2Text": "Every figure links to where it came from. If it isn't known, the sheet says so.",
+    "f3Kicker": "Reviewed access",
     "f3Title": "For those who treat malnutrition.",
     "f3Text": "NGOs, nutrition teams and health professionals. A member of our team reviews every request.",
     "contactTitle": "Drop us a line, we read everything.",
@@ -83,6 +87,7 @@
       "org2": "Nutrition team",
       "org3": "Health professional"
     },
+    "f4Kicker": "Official standards",
     "f4Title": "Checked against official standards.",
     "f4Text": "Every product page compares its data with the Codex and UNICEF standards: what is within range, what is not and what is still unknown.",
     "f4NormsLabel": "Reference standards",
@@ -92,7 +97,12 @@
       "WHO · 2023 guideline on wasting"
     ],
     "f4Link": "See the standards and ranges",
-    "f4Note": "Guidance based on manufacturer data, not certification."
+    "f4Note": "Guidance based on manufacturer data, not certification.",
+    "mapTitle": "There's RUTF closer than you think.",
+    "mapText": "Each dot is a country where at least one product in the directory is made. Request access to see which ones, who makes them and how they compare.",
+    "mapCta": "See what's in each country",
+    "mapHave": "Already have an account?",
+    "mapLabel": "World map with a dot on each country where a product in the directory is made"
   },
   "signup": {
     "show": "Show password",
@@ -578,5 +588,101 @@
     "ctaTitle": "Find the RUTF you need",
     "ctaText": "Compare composition, manufacturers, countries and standards for every RUTF in the world, in one place.",
     "ctaSearch": "Search the directory"
+  },
+  "a11y": {
+    "title": "Accessibility",
+    "description": "How we make RUTFinder accessible: we aim for WCAG 2.2 AAA, with the Atkinson Hyperlegible Next typeface, 7:1 contrast and four languages.",
+    "kicker": "Accessibility statement",
+    "h1": "We aim for the highest accessibility score.",
+    "intro": "RUTFinder is used by NGO teams, governments, health professionals and students around the world. Some read with low vision or a screen reader, some navigate by keyboard only, and some use a phone or read in a language that isn’t their own. That’s why we design for the most demanding level of the international web accessibility guidelines: WCAG 2.2 AAA.",
+    "updated": "Last reviewed: {date}",
+    "statsLabel": "RUTFinder accessibility in figures",
+    "stats": [
+      [
+        "Level we aim for (WCAG 2.2)",
+        "AAA"
+      ],
+      [
+        "Minimum text contrast",
+        "7:1"
+      ],
+      [
+        "Languages",
+        "4"
+      ],
+      [
+        "Errors in automated tests",
+        "0"
+      ]
+    ],
+    "typeKicker": "Typography",
+    "typeTitle": "A typeface designed for reading with low vision.",
+    "typeText": [
+      "All text on the site is set in Atkinson Hyperlegible Next, a typeface from the Braille Institute created for people with low vision. The first version came out in 2019; the current one, from 2025, has seven weights and covers more than 150 languages.",
+      "It exaggerates the differences between characters that are easily confused, so each one can be recognised on its own. That matters on a site full of figures: kilocalories, percentages, standard codes.",
+      "We serve it from our own server, with no third-party requests. Only the RUTFinder brand uses other typefaces."
+    ],
+    "typeSamples": [
+      [
+        "Il1",
+        "Capital I, lowercase l and the number one"
+      ],
+      [
+        "O0",
+        "Capital O and the number zero, with a slash"
+      ]
+    ],
+    "langKicker": "Languages",
+    "langTitle": "Four languages, properly marked up.",
+    "langText": [
+      "The public site and the members’ area are available in Spanish, English, French and Italian. The first time, we use your browser’s language; if you pick another one from the menu, we remember it in this browser.",
+      "Every page declares its language, and so does any text written in another one (such as a blog article in Spanish), so screen readers pronounce every word correctly."
+    ],
+    "langLabel": "Change language",
+    "doTitle": "On every page",
+    "doText": "What we take care of so that nobody is left out.",
+    "do": [
+      {
+        "title": "High contrast",
+        "text": "All text has a contrast of at least 7:1 against its background, the AAA level. That’s why our button red is darker than the red in the logo."
+      },
+      {
+        "title": "Keyboard",
+        "text": "Everything works without a mouse: a link to skip to the content, a logical tab order and focus that is always visible."
+      },
+      {
+        "title": "Screen readers",
+        "text": "Headings in order, named page regions, forms with labels and error messages that are announced, and images with alternative text or marked as decorative."
+      },
+      {
+        "title": "Less motion",
+        "text": "If your system asks for reduced motion, nothing is animated. And no animation lasts longer than five seconds."
+      },
+      {
+        "title": "Zoom and mobile",
+        "text": "You can enlarge text to 200% and the page to 400% without losing content or scrolling sideways."
+      },
+      {
+        "title": "Comfortable reading",
+        "text": "Lines of around 70 characters, generous line spacing and left-aligned text, never justified. It helps everyone, including people with dyslexia."
+      }
+    ],
+    "checkTitle": "How we check it",
+    "checkText": [
+      "We follow the Web Content Accessibility Guidelines (WCAG) 2.2, the W3C’s international reference.",
+      "Before we publish a design change, we run axe-core, an automated testing tool, with all of its WCAG 2.0, 2.1 and 2.2 rules at levels A, AA and AAA. We do it on the public pages, in all four languages, on desktop and mobile.",
+      "Automated tools don’t catch everything, so we also check keyboard use, zoom and reading order."
+    ],
+    "checkDate": "The latest review, on {date}, found no errors.",
+    "wcagLink": "WCAG 2.2 guidelines (W3C)",
+    "limitsTitle": "Known limitations",
+    "limits": [
+      "The members’ area (search, product pages, comparison and map) uses the same components and criteria, but has not yet had a full review. It is under way.",
+      "Many documents we link to as sources (technical reports, scientific articles, manufacturer data sheets) belong to third parties, often as PDFs. Their accessibility is outside our control."
+    ],
+    "contactTitle": "Found a barrier?",
+    "contactText": "If something stops you from using RUTFinder, tell us through the contact form: which page you were on and what went wrong. We’ll look into it and reply by email.",
+    "contactEmail": "You can also write to {email}.",
+    "contactCta": "Go to the contact form"
   }
 }

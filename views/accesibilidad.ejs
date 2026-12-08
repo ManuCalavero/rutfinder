@@ -1,0 +1,90 @@
+<%- include('partials/head') %>
+<%# Declaración de accesibilidad. Textos: a11y.* en locales/*.json; fecha de la última revisión: A11Y_REVIEWED (server.js);
+    email de contacto: LEGAL_EMAIL. Lo que dice esta página tiene que ser verdad: si cambia algo (auditoría, idiomas,
+    tipografía, limitaciones), cambia también el texto. %>
+<article class="a11y">
+  <header class="a11y-head">
+    <p class="band-kicker"><span class="band-ico"><%- icon('check') %></span><%= t('a11y.kicker') %></p>
+    <h1><%= t('a11y.h1') %></h1>
+    <p class="a11y-intro"><%= t('a11y.intro') %></p>
+    <p class="a11y-date"><%- icon('clock') %><%= t('a11y.updated', { date: longDate(reviewed) }) %></p>
+  </header>
+
+  <%# Cifras: cada una en su color complementario; los números son texto grande (AAA pide 4,5:1) y pasan 7:1 igualmente. %>
+  <section class="a11y-stats" aria-labelledby="t-a11y-stats">
+    <h2 id="t-a11y-stats" class="sr-only"><%= t('a11y.statsLabel') %></h2>
+    <dl>
+      <% t('a11y.stats').forEach(([label, value], i) => { %>
+        <div class="a11y-stat a11y-stat-<%= i + 1 %>"><dt><%= label %></dt><dd><%= value %></dd></div>
+      <% }) %>
+    </dl>
+  </section>
+
+  <%# Tipografía, en amarillo. Las muestras de letra son decorativas (aria-hidden): su pie de texto dice lo que muestran. %>
+  <section class="a11y-band a11y-band-sun" aria-labelledby="t-a11y-type">
+    <div class="a11y-band-text">
+      <p class="band-kicker"><span class="band-ico"><%- icon('type') %></span><%= t('a11y.typeKicker') %></p>
+      <h2 id="t-a11y-type"><%= t('a11y.typeTitle') %></h2>
+      <% t('a11y.typeText').forEach((p) => { %><p><%= p %></p><% }) %>
+    </div>
+    <ul class="specimen" role="list">
+      <% t('a11y.typeSamples').forEach(([glyphs, caption]) => { %>
+        <li><span class="specimen-glyphs" aria-hidden="true"><%= glyphs %></span><span class="specimen-caption"><%= caption %></span></li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <%# Idiomas, en lima. Cada enlace cambia el idioma y vuelve aquí; el nombre va en su propio idioma (lang) y el código es decorativo. %>
+  <section class="a11y-band a11y-band-lime" aria-labelledby="t-a11y-lang">
+    <div class="a11y-band-text">
+      <p class="band-kicker"><span class="band-ico"><%- icon('globe') %></span><%= t('a11y.langKicker') %></p>
+      <h2 id="t-a11y-lang"><%= t('a11y.langTitle') %></h2>
+      <% t('a11y.langText').forEach((p) => { %><p><%= p %></p><% }) %>
+    </div>
+    <nav class="lang-tiles" aria-label="<%= t('a11y.langLabel') %>">
+      <ul role="list">
+        <% Object.entries(langs).forEach(([code, l]) => { %>
+          <li><a href="<%= langHref(code) %>" hreflang="<%= code %>" lang="<%= code %>"<%- code === lang ? ' aria-current="true"' : '' %>><span class="lang-code" aria-hidden="true"><%= code.toUpperCase() %></span><span class="lang-name"><%= l.name %></span><% if (code === lang) { %><%- icon('check') %><% } %></a></li>
+        <% }) %>
+      </ul>
+    </nav>
+  </section>
+
+  <section class="a11y-do" aria-labelledby="t-a11y-do">
+    <div class="section-head">
+      <h2 id="t-a11y-do"><%= t('a11y.doTitle') %></h2>
+      <p><%= t('a11y.doText') %></p>
+    </div>
+    <ul class="do-grid" role="list">
+      <% const doIcons = [['contrast', 'red'], ['keyboard', 'lilac'], ['speaker', 'mint'], ['motion', 'sun'], ['zoom', 'peach'], ['lines', 'lilac']]; %>
+      <% t('a11y.do').forEach((d, i) => { %>
+        <li class="module do-card"><span class="tint tint-<%= doIcons[i][1] %>"><%- icon(doIcons[i][0]) %></span><h3><%= d.title %></h3><p><%= d.text %></p></li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section class="about-row" aria-labelledby="t-a11y-check">
+    <h2 id="t-a11y-check"><%= t('a11y.checkTitle') %></h2>
+    <div>
+      <% t('a11y.checkText').forEach((p) => { %><p><%= p %></p><% }) %>
+      <p><strong><%= t('a11y.checkDate', { date: longDate(reviewed) }) %></strong></p>
+      <p><a class="link" href="https://www.w3.org/TR/WCAG22/" hreflang="en" rel="noopener"><%= t('a11y.wcagLink') %></a></p>
+    </div>
+  </section>
+
+  <section class="about-row" aria-labelledby="t-a11y-limits">
+    <h2 id="t-a11y-limits"><%= t('a11y.limitsTitle') %></h2>
+    <ul class="a11y-limits">
+      <% t('a11y.limits').forEach((p) => { %><li><%= p %></li><% }) %>
+    </ul>
+  </section>
+
+  <section class="module cta a11y-contact" aria-labelledby="t-a11y-contact">
+    <div>
+      <h2 id="t-a11y-contact"><%= t('a11y.contactTitle') %></h2>
+      <p><%= t('a11y.contactText') %><% if (email) { %> <%- t('a11y.contactEmail', { email: `<a class="link" href="mailto:${esc(email)}">${esc(email)}</a>` }) %><% } %></p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="/#contacto"><%= t('a11y.contactCta') %><%- icon('next') %></a>
+  </section>
+</article>
+<%- include('partials/foot') %>

@@ -40,6 +40,7 @@
     "label": "Pie de página",
     "privacy": "Privacidad",
     "legal": "Aviso legal",
+    "accessibility": "Accesibilidad",
     "legalLabel": "Información legal",
     "colBlog": "Blog"
   },
@@ -59,10 +60,13 @@
     ],
     "sectionTitle": "Menos búsqueda. Mejores decisiones.",
     "sectionText": "RUTFinder reúne los alimentos terapéuticos listos para usar que se fabrican en el mundo, con sus datos y sus fuentes.",
+    "f1Kicker": "Comparador",
     "f1Title": "Todos los productos, comparables.",
     "f1Text": "Composición, ingredientes, productor y coste, con el mismo formato en cada ficha.",
+    "f2Kicker": "Fuentes",
     "f2Title": "Datos con fuente.",
     "f2Text": "Cada dato enlaza a su origen. Si no se conoce, la ficha lo dice.",
+    "f3Kicker": "Acceso revisado",
     "f3Title": "Para quien trata la desnutrición.",
     "f3Text": "ONG, equipos de nutrición y profesionales sanitarios. Una persona del equipo revisa cada acceso.",
     "contactTitle": "Escríbenos, te leemos.",
@@ -83,6 +87,7 @@
       "org2": "Equipo de nutrición",
       "org3": "Profesional sanitario"
     },
+    "f4Kicker": "Normas oficiales",
     "f4Title": "Comparado con las normas oficiales.",
     "f4Text": "Cada ficha compara sus datos con las normas de Codex y UNICEF: qué está dentro del rango, qué no y qué falta por saber.",
     "f4NormsLabel": "Normas de referencia",
@@ -92,7 +97,12 @@
       "OMS · Guía de 2023 sobre emaciación"
     ],
     "f4Link": "Ver las normas y los rangos",
-    "f4Note": "Orientación con los datos del fabricante, no certificación."
+    "f4Note": "Orientación con los datos del fabricante, no certificación.",
+    "mapTitle": "Hay RUTF más cerca de lo que crees.",
+    "mapText": "Cada punto es un país donde se fabrica al menos un producto del directorio. Solicita acceso para ver cuáles son, quién los produce y cómo se comparan.",
+    "mapCta": "Ver qué hay en cada país",
+    "mapHave": "¿Ya tienes cuenta?",
+    "mapLabel": "Mapa del mundo con un punto en cada país donde se fabrica algún producto del directorio"
   },
   "signup": {
     "show": "Mostrar contraseña",
@@ -578,5 +588,101 @@
     "ctaTitle": "Encuentra el RUTF que necesitas",
     "ctaText": "Compara composición, fabricantes, países y normas de todos los RUTF del mundo en un solo lugar.",
     "ctaSearch": "Buscar en el directorio"
+  },
+  "a11y": {
+    "title": "Accesibilidad",
+    "description": "Cómo hacemos RUTFinder accesible: buscamos el nivel AAA de WCAG 2.2, con la tipografía Atkinson Hyperlegible Next, contraste de 7:1 y cuatro idiomas.",
+    "kicker": "Declaración de accesibilidad",
+    "h1": "Buscamos la nota más alta en accesibilidad.",
+    "intro": "RUTFinder lo consultan equipos de ONG, gobiernos, profesionales sanitarios y estudiantes de todo el mundo. Hay quien lee con poca visión o con lector de pantalla, quien navega solo con teclado y quien lo hace desde el móvil o en un idioma que no es el suyo. Por eso diseñamos para el nivel más exigente de las pautas internacionales de accesibilidad web: el AAA de WCAG 2.2.",
+    "updated": "Última revisión: {date}",
+    "statsLabel": "Accesibilidad de RUTFinder en cifras",
+    "stats": [
+      [
+        "Nivel que buscamos (WCAG 2.2)",
+        "AAA"
+      ],
+      [
+        "Contraste mínimo del texto",
+        "7:1"
+      ],
+      [
+        "Idiomas",
+        "4"
+      ],
+      [
+        "Errores en las pruebas automáticas",
+        "0"
+      ]
+    ],
+    "typeKicker": "Tipografía",
+    "typeTitle": "Una letra diseñada para leer con poca visión.",
+    "typeText": [
+      "Todo el texto de la web usa Atkinson Hyperlegible Next, una tipografía del Braille Institute creada para personas con baja visión. La primera versión es de 2019; la actual, de 2025, tiene siete grosores y cubre más de 150 idiomas.",
+      "Exagera las diferencias entre caracteres que se confunden con facilidad, para que cada uno se reconozca por sí solo. Importa mucho en una web llena de cifras: kilocalorías, porcentajes, códigos de normas.",
+      "La servimos desde nuestro propio servidor, sin llamadas a terceros. Solo la marca RUTFinder usa otras letras."
+    ],
+    "typeSamples": [
+      [
+        "Il1",
+        "I mayúscula, l minúscula y el número uno"
+      ],
+      [
+        "O0",
+        "O mayúscula y el número cero, con barra"
+      ]
+    ],
+    "langKicker": "Idiomas",
+    "langTitle": "Cuatro idiomas, bien marcados.",
+    "langText": [
+      "La web pública y la zona de usuarios están en español, inglés, francés e italiano. La primera vez usamos el idioma de tu navegador; si eliges otro en el menú, lo recordamos en este navegador.",
+      "Cada página declara su idioma, y también los textos que van en otro (por ejemplo, un artículo del blog en inglés), para que los lectores de pantalla pronuncien bien cada palabra."
+    ],
+    "langLabel": "Cambiar de idioma",
+    "doTitle": "En cada página",
+    "doText": "Lo que cuidamos para que nadie se quede fuera.",
+    "do": [
+      {
+        "title": "Contraste alto",
+        "text": "Todo el texto tiene al menos 7:1 de contraste con su fondo, el nivel AAA. Por eso el rojo de los botones es más oscuro que el del logotipo."
+      },
+      {
+        "title": "Teclado",
+        "text": "Todo se puede usar sin ratón: un enlace para saltar al contenido, un orden de tabulación lógico y el foco siempre visible."
+      },
+      {
+        "title": "Lectores de pantalla",
+        "text": "Encabezados en orden, zonas de página con nombre, formularios con etiquetas y mensajes de error que se anuncian, e imágenes con texto alternativo o marcadas como decorativas."
+      },
+      {
+        "title": "Menos movimiento",
+        "text": "Si tu sistema pide reducir el movimiento, no animamos nada. Y ninguna animación dura más de cinco segundos."
+      },
+      {
+        "title": "Zoom y móvil",
+        "text": "Puedes ampliar el texto al 200 % y la página al 400 % sin perder contenido ni desplazarte en horizontal."
+      },
+      {
+        "title": "Lectura cómoda",
+        "text": "Líneas de unos 70 caracteres, interlineado amplio y texto alineado a la izquierda, nunca justificado. Ayuda a todo el mundo, también a las personas con dislexia."
+      }
+    ],
+    "checkTitle": "Cómo lo comprobamos",
+    "checkText": [
+      "Seguimos las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, la referencia internacional del W3C.",
+      "Antes de publicar un cambio de diseño, pasamos axe-core, una herramienta de pruebas automáticas, con todas sus reglas de WCAG 2.0, 2.1 y 2.2 de los niveles A, AA y AAA. Lo hacemos en las páginas públicas, en los cuatro idiomas, en escritorio y en móvil.",
+      "Las herramientas automáticas no lo detectan todo, así que también comprobamos el uso con teclado, el zoom y el orden de lectura."
+    ],
+    "checkDate": "La última revisión, del {date}, terminó sin errores.",
+    "wcagLink": "Pautas WCAG 2.2 del W3C (en inglés)",
+    "limitsTitle": "Limitaciones conocidas",
+    "limits": [
+      "La zona de usuarios (buscador, fichas, comparador y mapa) usa los mismos componentes y criterios, pero todavía no ha pasado una revisión completa. Está en curso.",
+      "Muchos documentos que enlazamos como fuente (informes técnicos, artículos científicos, fichas de fabricantes) son de terceros, a menudo en PDF. Su accesibilidad no depende de nosotros."
+    ],
+    "contactTitle": "¿Encuentras una barrera?",
+    "contactText": "Si algo te impide usar RUTFinder, cuéntanoslo desde el formulario de contacto: dinos en qué página estabas y qué ha fallado. Lo revisaremos y te responderemos por email.",
+    "contactEmail": "También puedes escribir a {email}.",
+    "contactCta": "Ir al formulario de contacto"
   }
 }
