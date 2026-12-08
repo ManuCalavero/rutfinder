@@ -52,7 +52,8 @@
     "searchLabel": "Rechercher par pays ou ingrédient",
     "placeholder": "Pays ou ingrédient",
     "searchBtn": "Rechercher",
-    "hint": "Recherchez par ingrédient, pays…",
+    "freeTag": "Gratuit",
+    "freeFor": "pour ONG, gouvernements et professionnels",
     "howLabel": "Comment ça marche",
     "steps": [
       "Chercher",
@@ -618,7 +619,7 @@
         "AAA"
       ],
       [
-        "Contraste minimal du texte",
+        "Contraste minimal du texte courant",
         "7:1"
       ],
       [
@@ -659,7 +660,7 @@
     "do": [
       {
         "title": "Contraste élevé",
-        "text": "Tout le texte présente un contraste d’au moins 7:1 avec son fond, le niveau AAA. C’est pourquoi le rouge des boutons est plus foncé que celui du logo."
+        "text": "Le texte courant présente un contraste d’au moins 7:1 avec son fond, et les grands titres d’au moins 4,5:1 : le niveau AAA. C’est pourquoi le rouge des boutons est plus foncé que celui du logo."
       },
       {
         "title": "Clavier",

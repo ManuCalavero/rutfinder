@@ -52,7 +52,8 @@
     "searchLabel": "Busca por país o ingrediente",
     "placeholder": "País o ingrediente",
     "searchBtn": "Buscar",
-    "hint": "Busca por ingrediente, país…",
+    "freeTag": "Gratis",
+    "freeFor": "para ONG, gobiernos y profesionales",
     "howLabel": "Cómo funciona",
     "steps": [
       "Busca",
@@ -618,7 +619,7 @@
         "AAA"
       ],
       [
-        "Contraste mínimo del texto",
+        "Contraste mínimo del texto normal",
         "7:1"
       ],
       [
@@ -659,7 +660,7 @@
     "do": [
       {
         "title": "Contraste alto",
-        "text": "Todo el texto tiene al menos 7:1 de contraste con su fondo, el nivel AAA. Por eso el rojo de los botones es más oscuro que el del logotipo."
+        "text": "El texto tiene al menos 7:1 de contraste con su fondo, y los titulares grandes al menos 4,5:1: el nivel AAA. Por eso el rojo de los botones es más oscuro que el del logotipo."
       },
       {
         "title": "Teclado",

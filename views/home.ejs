@@ -9,7 +9,8 @@
     <input id="q" name="q" type="search" placeholder="<%= t('home.placeholder') %>" maxlength="100" autocomplete="off" required>
     <button class="btn btn-primary" type="submit"><%= t('home.searchBtn') %></button>
   </form>
-  <p class="try rise" aria-hidden="true"><%- icon('up') %><%= t('home.hint') %></p>
+  <%# «Gratis», en el primer pantallazo: sobre fondo sólido para que el texto pequeño pase 7:1 encima del papel. %>
+  <p class="hero-free rise"><span class="hero-free-tag"><%- icon('check') %><%= t('home.freeTag') %></span><span class="hero-free-for"><%= t('home.freeFor') %></span></p>
   <%# Cómo funciona: tres ilustraciones al estilo de las instrucciones de un sobre de RUTF. %>
   <ol class="how rise" aria-label="<%= t('home.howLabel') %>">
     <% t('home.steps').forEach((step, i) => { %>

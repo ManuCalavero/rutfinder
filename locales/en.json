@@ -52,7 +52,8 @@
     "searchLabel": "Search by country or ingredient",
     "placeholder": "Country or ingredient",
     "searchBtn": "Search",
-    "hint": "Search by ingredient, country…",
+    "freeTag": "Free",
+    "freeFor": "for NGOs, governments and professionals",
     "howLabel": "How it works",
     "steps": [
       "Search",
@@ -618,7 +619,7 @@
         "AAA"
       ],
       [
-        "Minimum text contrast",
+        "Minimum contrast for body text",
         "7:1"
       ],
       [
@@ -659,7 +660,7 @@
     "do": [
       {
         "title": "High contrast",
-        "text": "All text has a contrast of at least 7:1 against its background, the AAA level. That’s why our button red is darker than the red in the logo."
+        "text": "Body text has a contrast of at least 7:1 against its background, and large headings at least 4.5:1: the AAA level. That’s why our button red is darker than the red in the logo."
       },
       {
         "title": "Keyboard",

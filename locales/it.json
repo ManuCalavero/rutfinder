@@ -52,7 +52,8 @@
     "searchLabel": "Cerca per paese o ingrediente",
     "placeholder": "Paese o ingrediente",
     "searchBtn": "Cerca",
-    "hint": "Cerca per ingrediente, paese…",
+    "freeTag": "Gratis",
+    "freeFor": "per ONG, governi e professionisti",
     "howLabel": "Come funziona",
     "steps": [
       "Cerca",
@@ -618,7 +619,7 @@
         "AAA"
       ],
       [
-        "Contrasto minimo del testo",
+        "Contrasto minimo del testo normale",
         "7:1"
       ],
       [
@@ -659,7 +660,7 @@
     "do": [
       {
         "title": "Contrasto elevato",
-        "text": "Tutto il testo ha un contrasto di almeno 7:1 con lo sfondo, il livello AAA. Per questo il rosso dei pulsanti è più scuro di quello del logo."
+        "text": "Il testo normale ha un contrasto di almeno 7:1 con lo sfondo, e i titoli grandi di almeno 4,5:1: il livello AAA. Per questo il rosso dei pulsanti è più scuro di quello del logo."
       },
       {
         "title": "Tastiera",
