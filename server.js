@@ -175,6 +175,9 @@ const ICONS = {
   standards: 'M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 005 0zM19 7l-2.5 6a2.5 2.5 0 005 0z',
   x: 'M7 7l10 10M17 7L7 17',
   minus: 'M6 12h12',
+  // Portada: «¿Para quién?»
+  building: 'M3 21h18M5 21V10M19 21V10M9.5 21v-6h5v6M2.5 10L12 4l9.5 6z',
+  cap: 'M2 9.5L12 5l10 4.5-10 4.5zM6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5V15',
   // Página de accesibilidad
   keyboard: 'M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1zM7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M8 14h8',
   contrast: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 3v18M12 7.5h6.5M12 12h9M12 16.5h6.5',

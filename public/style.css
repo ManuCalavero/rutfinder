@@ -1229,6 +1229,35 @@ input.is-valid:not(:focus) { border-color: #9fcfae; }
   .pins-go .pin-halo { animation: pin-wave 1.6s var(--ease-out) calc(350ms + var(--i) / var(--n) * 900ms) 2 both; }
 }
 
+/* Home: «¿Para quién es RUTFinder?». Cuatro perfiles en tarjetas y, debajo, los fabricantes en una franja lima
+   (verde #18592e sobre lima: 7,49:1). */
+.who { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+/* En móvil, compactas: icono a la izquierda y texto a la derecha */
+.who-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 16px; align-items: start; padding: 20px; border-radius: 20px; }
+.who-card .tint { grid-row: span 2; }
+.public .who-card h3 { margin: 0; font-size: 20px; line-height: 1.25; text-wrap: balance; }
+.who-card p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.maker { display: grid; gap: 16px; justify-items: start; margin-top: 12px; padding: 24px; background: var(--lime-soft); border-radius: 20px; }
+.maker .tint { color: var(--green); background: rgba(255, 255, 255, 0.8); }
+.public .maker h3 { margin: 0 0 6px; font-size: clamp(22px, 5vw, 28px); line-height: 1.15; }
+.maker p { max-width: 60ch; margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--muted); }
+.maker .btn { height: auto; min-height: 48px; padding-block: 10px; white-space: normal; }
+/* «Acceso gratuito»: junto a los botones de solicitar acceso (mapa de la portada y pie) */
+.free-note { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--muted); }
+.free-note .icon { flex: none; width: 17px; height: 17px; stroke-width: 2.4; color: var(--green); }
+.footer-top .free-note { justify-content: center; margin-top: -12px; }
+@media (min-width: 640px) {
+  .who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .who-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+  .who-card .tint { margin-bottom: 14px; }
+}
+@media (min-width: 960px) {
+  .who { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .who-card { padding: 28px; border-radius: 24px; }
+  .maker { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; margin-top: 16px; padding: 32px 40px; border-radius: 24px; }
+  .home-map-cta .free-note { justify-content: flex-end; }
+}
+
 /* Accesibilidad (/accesibilidad): cabecera, cifras en colores complementarios, franjas de tipografía (amarillo) e
    idiomas (lima), tarjetas de «en cada página» y filas de texto (.about-row, como en Sobre nosotros).
    Contrastes medidos: acentos sobre su fondo suave ≥ 7:1 (sol 7,25; verde 7,49; violeta 8,74; menta 7,09 en texto grande). */

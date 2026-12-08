@@ -32,6 +32,7 @@
     "claim1": "Every RUTF,",
     "claim2": "in one place.",
     "write": "Write to us",
+    "free": "Free access for organisations and professionals.",
     "colDirectory": "Directory",
     "colAccount": "Account",
     "colCompany": "RUTFinder",
@@ -66,8 +67,8 @@
     "f2Kicker": "Sources",
     "f2Title": "Data with a source.",
     "f2Text": "Every figure links to where it came from. If it isn't known, the sheet says so.",
-    "f3Kicker": "Reviewed access",
-    "f3Title": "For those who treat malnutrition.",
+    "f3Kicker": "Free access",
+    "f3Title": "Free for those who treat malnutrition.",
     "f3Text": "NGOs, nutrition teams and health professionals. A member of our team reviews every request.",
     "contactTitle": "Drop us a line, we read everything.",
     "contactText": "Do you make a RUTF, know of one that isn't in the directory, or want to work with us? Write to us and we'll reply by email.",
@@ -98,10 +99,34 @@
     ],
     "f4Link": "See the standards and ranges",
     "f4Note": "Guidance based on manufacturer data, not certification.",
+    "whoTitle": "Who is RUTFinder for?",
+    "whoText": "For organisations and professionals working against acute malnutrition.",
+    "who": [
+      {
+        "title": "NGOs and humanitarian agencies",
+        "text": "Compare products before a purchase or a tender, with the same data and sources for every one."
+      },
+      {
+        "title": "Governments and national programmes",
+        "text": "See which RUTF are made in your country or region to plan supply and local production."
+      },
+      {
+        "title": "Nutritionists and health professionals",
+        "text": "Check the composition and ingredients of each product, compared with the Codex and UNICEF standards."
+      },
+      {
+        "title": "Universities and students",
+        "text": "Sourced data for papers, reviews and comparative studies on therapeutic foods."
+      }
+    ],
+    "makerTitle": "Do you make a RUTF?",
+    "makerText": "We want every one in the directory. Tell us which it is and we’ll review its data and sources.",
+    "makerCta": "Write to us",
     "mapTitle": "There's RUTF closer than you think.",
     "mapText": "Each dot is a country where at least one product in the directory is made. Request access to see which ones, who makes them and how they compare.",
     "mapCta": "See what's in each country",
     "mapHave": "Already have an account?",
+    "free": "Free access. A member of our team reviews every request.",
     "mapLabel": "World map with a dot on each country where a product in the directory is made"
   },
   "signup": {
@@ -345,9 +370,9 @@
     "text": "Entries and posts about RUTF will be available soon: sector news, studies, producers and experiences from the field."
   },
   "meta": {
-    "description": "A directory of the ready-to-use therapeutic foods (RUTF) made around the world: composition, ingredients, producer and cost, with sources. For NGOs and nutrition teams.",
+    "description": "A free directory of the ready-to-use therapeutic foods (RUTF) made around the world: composition, ingredients, producer and cost, with sources. For NGOs, governments and nutrition teams.",
     "about": "Why RUTFinder exists and how we work: we gather reports, peer-reviewed articles and manufacturer data on every RUTF, without estimating or inventing data.",
-    "signup": "Request access to RUTFinder, the directory of ready-to-use therapeutic foods (RUTF) for NGOs, nutrition teams and health professionals.",
+    "signup": "Request free access to RUTFinder, the directory of ready-to-use therapeutic foods (RUTF) for NGOs, nutrition teams and health professionals.",
     "ogAlt": "RUTFinder: every RUTF, in one place.",
     "ogLine": "The global directory of ready-to-use therapeutic foods",
     "standards": "The official standards that define an RUTF (Codex CXG 95-2022, the UNICEF specification and WHO guidelines) and the composition and safety ranges RUTFinder uses."

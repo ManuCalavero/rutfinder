@@ -32,6 +32,7 @@
     "claim1": "Tous les RUTF,",
     "claim2": "au même endroit.",
     "write": "Écrivez-nous",
+    "free": "Accès gratuit pour les organisations et les professionnels.",
     "colDirectory": "Annuaire",
     "colAccount": "Compte",
     "colCompany": "RUTFinder",
@@ -66,8 +67,8 @@
     "f2Kicker": "Sources",
     "f2Title": "Des données sourcées.",
     "f2Text": "Chaque donnée renvoie à son origine. Si elle est inconnue, la fiche l'indique.",
-    "f3Kicker": "Accès vérifié",
-    "f3Title": "Pour celles et ceux qui traitent la malnutrition.",
+    "f3Kicker": "Accès gratuit",
+    "f3Title": "Gratuit pour celles et ceux qui traitent la malnutrition.",
     "f3Text": "ONG, équipes de nutrition et professionnels de santé. Une personne de l'équipe examine chaque demande.",
     "contactTitle": "Écrivez-nous, on vous lit.",
     "contactText": "Vous fabriquez un RUTF, en connaissez un absent de l'annuaire ou souhaitez collaborer ? Écrivez-nous, nous vous répondrons par e-mail.",
@@ -98,10 +99,34 @@
     ],
     "f4Link": "Voir les normes et les fourchettes",
     "f4Note": "Une aide fondée sur les données du fabricant, pas une certification.",
+    "whoTitle": "À qui s’adresse RUTFinder ?",
+    "whoText": "Aux organisations et aux professionnels qui luttent contre la malnutrition aiguë.",
+    "who": [
+      {
+        "title": "ONG et agences humanitaires",
+        "text": "Comparez les produits avant un achat ou un appel d’offres, avec les mêmes données et les mêmes sources pour tous."
+      },
+      {
+        "title": "Gouvernements et programmes nationaux",
+        "text": "Découvrez quels RUTF sont fabriqués dans votre pays ou votre région pour planifier l’approvisionnement et la production locale."
+      },
+      {
+        "title": "Nutritionnistes et professionnels de santé",
+        "text": "Consultez la composition et les ingrédients de chaque produit, comparés aux normes du Codex et de l’UNICEF."
+      },
+      {
+        "title": "Universités et étudiants",
+        "text": "Des données sourcées pour des travaux, des revues et des études comparatives sur les aliments thérapeutiques."
+      }
+    ],
+    "makerTitle": "Vous fabriquez un RUTF ?",
+    "makerText": "Nous voulons qu’ils figurent tous dans l’annuaire. Dites-nous lequel et nous examinerons ses données et ses sources.",
+    "makerCta": "Écrivez-nous",
     "mapTitle": "Il y a des RUTF plus près que vous ne le pensez.",
     "mapText": "Chaque point est un pays où au moins un produit de l'annuaire est fabriqué. Demandez un accès pour voir lesquels, qui les fabrique et comment ils se comparent.",
     "mapCta": "Voir ce qu'il y a dans chaque pays",
     "mapHave": "Vous avez déjà un compte ?",
+    "free": "Accès gratuit. Une personne de l’équipe examine chaque demande.",
     "mapLabel": "Carte du monde avec un point sur chaque pays où un produit de l'annuaire est fabriqué"
   },
   "signup": {
@@ -345,9 +370,9 @@
     "text": "Des articles et des publications sur les RUTF seront bientôt disponibles : actualités du secteur, études, producteurs et expériences de terrain."
   },
   "meta": {
-    "description": "Annuaire des aliments thérapeutiques prêts à l’emploi (RUTF) fabriqués dans le monde : composition, ingrédients, producteur et coût, avec leurs sources. Pour les ONG et les équipes de nutrition.",
+    "description": "Annuaire gratuit des aliments thérapeutiques prêts à l’emploi (RUTF) fabriqués dans le monde : composition, ingrédients, producteur et coût, avec leurs sources. Pour les ONG, les gouvernements et les équipes de nutrition.",
     "about": "Pourquoi RUTFinder existe et comment nous travaillons : nous rassemblons rapports, articles évalués par des pairs et données des fabricants sur chaque RUTF, sans rien estimer ni inventer.",
-    "signup": "Demandez l’accès à RUTFinder, l’annuaire des aliments thérapeutiques prêts à l’emploi (RUTF) pour les ONG, les équipes de nutrition et les professionnels de santé.",
+    "signup": "Demandez un accès gratuit à RUTFinder, l’annuaire des aliments thérapeutiques prêts à l’emploi (RUTF) pour les ONG, les équipes de nutrition et les professionnels de santé.",
     "ogAlt": "RUTFinder : tous les RUTF, au même endroit.",
     "ogLine": "L’annuaire mondial des aliments thérapeutiques prêts à l’emploi",
     "standards": "Les normes officielles qui définissent un RUTF (Codex CXG 95-2022, spécification de l’UNICEF et lignes directrices de l’OMS) et les fourchettes de composition et de sécurité utilisées par RUTFinder."

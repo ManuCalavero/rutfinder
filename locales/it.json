@@ -32,6 +32,7 @@
     "claim1": "Tutti i RUTF,",
     "claim2": "in un unico posto.",
     "write": "Scrivici",
+    "free": "Accesso gratuito per organizzazioni e professionisti.",
     "colDirectory": "Directory",
     "colAccount": "Account",
     "colCompany": "RUTFinder",
@@ -66,8 +67,8 @@
     "f2Kicker": "Fonti",
     "f2Title": "Dati con fonte.",
     "f2Text": "Ogni dato rimanda alla sua origine. Se non è noto, la scheda lo dice.",
-    "f3Kicker": "Accesso verificato",
-    "f3Title": "Per chi cura la malnutrizione.",
+    "f3Kicker": "Accesso gratuito",
+    "f3Title": "Gratis per chi cura la malnutrizione.",
     "f3Text": "ONG, team di nutrizione e professionisti sanitari. Una persona del team esamina ogni richiesta.",
     "contactTitle": "Scrivici, ti leggiamo.",
     "contactText": "Produci un RUTF, ne conosci uno che non è nella directory o vuoi collaborare? Scrivici e ti risponderemo via email.",
@@ -98,10 +99,34 @@
     ],
     "f4Link": "Vedi le norme e gli intervalli",
     "f4Note": "Un orientamento basato sui dati del produttore, non una certificazione.",
+    "whoTitle": "Per chi è RUTFinder?",
+    "whoText": "Per le organizzazioni e i professionisti che lavorano contro la malnutrizione acuta.",
+    "who": [
+      {
+        "title": "ONG e agenzie umanitarie",
+        "text": "Confronta i prodotti prima di un acquisto o di una gara, con gli stessi dati e le stesse fonti per tutti."
+      },
+      {
+        "title": "Governi e programmi nazionali",
+        "text": "Scopri quali RUTF si producono nel tuo paese o nella tua regione per pianificare l’approvvigionamento e la produzione locale."
+      },
+      {
+        "title": "Nutrizionisti e professionisti sanitari",
+        "text": "Consulta la composizione e gli ingredienti di ogni prodotto, confrontati con le norme del Codex e dell’UNICEF."
+      },
+      {
+        "title": "Università e studenti",
+        "text": "Dati con la loro fonte per tesi, revisioni e studi comparativi sugli alimenti terapeutici."
+      }
+    ],
+    "makerTitle": "Produci un RUTF?",
+    "makerText": "Vogliamo che ci siano tutti nella directory. Dicci qual è e ne esamineremo i dati e le fonti.",
+    "makerCta": "Scrivici",
     "mapTitle": "Ci sono RUTF più vicini di quanto pensi.",
     "mapText": "Ogni punto è un paese in cui si produce almeno un prodotto della directory. Richiedi l'accesso per vedere quali sono, chi li produce e come si confrontano.",
     "mapCta": "Scopri cosa c'è in ogni paese",
     "mapHave": "Hai già un account?",
+    "free": "Accesso gratuito. Una persona del team esamina ogni richiesta.",
     "mapLabel": "Mappa del mondo con un punto su ogni paese in cui si produce un prodotto della directory"
   },
   "signup": {
@@ -345,9 +370,9 @@
     "text": "Presto saranno disponibili articoli e post sui RUTF: novità del settore, studi, produttori ed esperienze sul campo."
   },
   "meta": {
-    "description": "Directory degli alimenti terapeutici pronti all’uso (RUTF) prodotti nel mondo: composizione, ingredienti, produttore e costo, con le loro fonti. Per ONG e team di nutrizione.",
+    "description": "Directory gratuita degli alimenti terapeutici pronti all’uso (RUTF) prodotti nel mondo: composizione, ingredienti, produttore e costo, con le loro fonti. Per ONG, governi e team di nutrizione.",
     "about": "Perché esiste RUTFinder e come lavoriamo: raccogliamo rapporti, articoli sottoposti a revisione paritaria e dati dei produttori su ogni RUTF, senza stimare né inventare dati.",
-    "signup": "Richiedi l’accesso a RUTFinder, la directory degli alimenti terapeutici pronti all’uso (RUTF) per ONG, team di nutrizione e professionisti sanitari.",
+    "signup": "Richiedi l’accesso gratuito a RUTFinder, la directory degli alimenti terapeutici pronti all’uso (RUTF) per ONG, team di nutrizione e professionisti sanitari.",
     "ogAlt": "RUTFinder: tutti i RUTF, in un unico posto.",
     "ogLine": "La directory mondiale degli alimenti terapeutici pronti all’uso",
     "standards": "Le norme ufficiali che definiscono un RUTF (Codex CXG 95-2022, specifica dell’UNICEF e linee guida dell’OMS) e gli intervalli di composizione e sicurezza usati da RUTFinder."

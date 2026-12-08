@@ -110,6 +110,29 @@
   </div>
 </section>
 
+<%# ¿Para quién?: cuatro perfiles con un uso concreto cada uno (también da al buscador las palabras con las que nos buscan)
+    y, aparte, los fabricantes, que son otro público: les pedimos que nos escriban. %>
+<section class="section-wrap" id="para-quien" aria-labelledby="t-para-quien">
+  <div class="section-head reveal">
+    <h2 id="t-para-quien"><%= t('home.whoTitle') %></h2>
+    <p><%= t('home.whoText') %></p>
+  </div>
+  <% const whoIcons = [['users', 'lilac'], ['building', 'mint'], ['nutrition', 'peach'], ['cap', 'sun']]; %>
+  <ul class="who reveal" role="list">
+    <% t('home.who').forEach((w, i) => { %>
+      <li class="module who-card"><span class="tint tint-<%= whoIcons[i][1] %>"><%- icon(whoIcons[i][0]) %></span><h3><%= w.title %></h3><p><%= w.text %></p></li>
+    <% }) %>
+  </ul>
+  <div class="maker reveal">
+    <span class="tint"><%- icon('production') %></span>
+    <div class="maker-text">
+      <h3><%= t('home.makerTitle') %></h3>
+      <p><%= t('home.makerText') %></p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="#contacto"><%- icon('mail') %><%= t('home.makerCta') %></a>
+  </div>
+</section>
+
 <%# Mapa gancho: un punto por país productor, todos iguales, sin cifras ni nombres. El detalle está dentro (/productos, vista de mapa).
     Texto y botón arriba, mapa a todo el ancho debajo. Los puntos aparecen al llegar al mapa (app.js) y laten dos veces:
     menos de 5 s de movimiento (WCAG 2.2.2) y nada si el sistema pide menos movimiento. %>
@@ -124,6 +147,7 @@
       </div>
       <div class="home-map-cta">
         <a class="btn btn-primary btn-lg" href="/registro"><%= t('home.mapCta') %><%- icon('next') %></a>
+        <p class="free-note"><%- icon('check') %><%= t('home.free') %></p>
         <p class="home-map-login"><%= t('home.mapHave') %> <a class="link" href="/login"><%= t('nav.login') %></a></p>
       </div>
     </div>

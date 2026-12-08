@@ -32,6 +32,7 @@
     "claim1": "Todos los RUTF,",
     "claim2": "en un solo lugar.",
     "write": "Escríbenos",
+    "free": "Acceso gratuito para organizaciones y profesionales.",
     "colDirectory": "Directorio",
     "colAccount": "Cuenta",
     "colCompany": "RUTFinder",
@@ -66,8 +67,8 @@
     "f2Kicker": "Fuentes",
     "f2Title": "Datos con fuente.",
     "f2Text": "Cada dato enlaza a su origen. Si no se conoce, la ficha lo dice.",
-    "f3Kicker": "Acceso revisado",
-    "f3Title": "Para quien trata la desnutrición.",
+    "f3Kicker": "Acceso gratuito",
+    "f3Title": "Gratis para quien trata la desnutrición.",
     "f3Text": "ONG, equipos de nutrición y profesionales sanitarios. Una persona del equipo revisa cada acceso.",
     "contactTitle": "Escríbenos, te leemos.",
     "contactText": "¿Fabricas un RUTF, conoces uno que no está en el directorio o quieres colaborar? Escríbenos y te responderemos por email.",
@@ -98,10 +99,34 @@
     ],
     "f4Link": "Ver las normas y los rangos",
     "f4Note": "Orientación con los datos del fabricante, no certificación.",
+    "whoTitle": "¿Para quién es RUTFinder?",
+    "whoText": "Para las organizaciones y profesionales que trabajan contra la desnutrición aguda.",
+    "who": [
+      {
+        "title": "ONG y agencias humanitarias",
+        "text": "Compara productos antes de una compra o una licitación, con los mismos datos y fuentes para todos."
+      },
+      {
+        "title": "Gobiernos y programas nacionales",
+        "text": "Descubre qué RUTF se fabrican en tu país o en tu región para planificar el suministro y la producción local."
+      },
+      {
+        "title": "Nutricionistas y profesionales sanitarios",
+        "text": "Consulta la composición y los ingredientes de cada producto, comparados con las normas de Codex y UNICEF."
+      },
+      {
+        "title": "Universidades y estudiantes",
+        "text": "Datos con su fuente para trabajos, revisiones y estudios comparativos sobre alimentos terapéuticos."
+      }
+    ],
+    "makerTitle": "¿Fabricas un RUTF?",
+    "makerText": "Queremos que estén todos en el directorio. Cuéntanos cuál es y revisaremos sus datos y sus fuentes.",
+    "makerCta": "Escríbenos",
     "mapTitle": "Hay RUTF más cerca de lo que crees.",
     "mapText": "Cada punto es un país donde se fabrica al menos un producto del directorio. Solicita acceso para ver cuáles son, quién los produce y cómo se comparan.",
     "mapCta": "Ver qué hay en cada país",
     "mapHave": "¿Ya tienes cuenta?",
+    "free": "Acceso gratuito. Una persona del equipo revisa cada solicitud.",
     "mapLabel": "Mapa del mundo con un punto en cada país donde se fabrica algún producto del directorio"
   },
   "signup": {
@@ -345,9 +370,9 @@
     "text": "Pronto se habilitarán entradas y posts relacionados con los RUTF: novedades del sector, estudios, productores y experiencias sobre el terreno."
   },
   "meta": {
-    "description": "Directorio de los alimentos terapéuticos listos para usar (RUTF) que se fabrican en el mundo: composición, ingredientes, productor y coste, con sus fuentes. Para ONG y equipos de nutrición.",
+    "description": "Directorio gratuito de los alimentos terapéuticos listos para usar (RUTF) que se fabrican en el mundo: composición, ingredientes, productor y coste, con sus fuentes. Para ONG, gobiernos y equipos de nutrición.",
     "about": "Por qué existe RUTFinder y cómo trabajamos: reunimos informes, artículos revisados por pares y datos de fabricantes sobre cada RUTF, sin estimar ni inventar datos.",
-    "signup": "Solicita acceso a RUTFinder, el directorio de alimentos terapéuticos listos para usar (RUTF) para ONG, equipos de nutrición y profesionales sanitarios.",
+    "signup": "Solicita acceso gratuito a RUTFinder, el directorio de alimentos terapéuticos listos para usar (RUTF) para ONG, equipos de nutrición y profesionales sanitarios.",
     "ogAlt": "RUTFinder: todos los RUTF, en un solo lugar.",
     "ogLine": "Directorio mundial de alimentos terapéuticos listos para usar",
     "standards": "Las normas oficiales que definen un RUTF (Codex CXG 95-2022, especificación de UNICEF y guías de la OMS) y los rangos de composición y seguridad que usa RUTFinder."

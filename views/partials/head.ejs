@@ -22,6 +22,19 @@
   <meta property="og:image:alt" content="<%= t('meta.ogAlt') %>">
   <meta property="og:locale" content="<%= langs[lang].locale.replace('-', '_') %>">
   <meta name="twitter:card" content="summary_large_image">
+  <% if (indexable && path === '/') { %>
+  <%# Datos estructurados (schema.org) de la portada: quiénes somos, qué es la web, para quién es (los perfiles de
+      «¿Para quién?») y que el acceso es gratuito. Se escapa «<» para que el JSON no pueda cerrar la etiqueta. %>
+  <script type="application/ld+json"><%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Organization', '@id': `${siteUrl}/#org`, name: 'RUTFinder', url: `${siteUrl}/`, logo: `${siteUrl}/logo.png` },
+      { '@type': 'WebSite', '@id': `${siteUrl}/#web`, name: 'RUTFinder', url: `${siteUrl}/`, description: desc, inLanguage: lang,
+        publisher: { '@id': `${siteUrl}/#org` }, isAccessibleForFree: true,
+        audience: t('home.who').map((w) => ({ '@type': 'Audience', audienceType: w.title })) },
+    ],
+  }).replace(/</g, '\\u003c') %></script>
+  <% } %>
   <link rel="icon" href="/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <%# Fuente de lectura (Atkinson Hyperlegible Next) en todas las páginas %>
