@@ -67,9 +67,6 @@
     "f2Kicker": "Sources",
     "f2Title": "Des données sourcées.",
     "f2Text": "Chaque donnée renvoie à son origine. Si elle est inconnue, la fiche l'indique.",
-    "f3Kicker": "Accès gratuit",
-    "f3Title": "Gratuit pour celles et ceux qui traitent la malnutrition.",
-    "f3Text": "ONG, équipes de nutrition et professionnels de santé. Une personne de l'équipe examine chaque demande.",
     "contactTitle": "Écrivez-nous, on vous lit.",
     "contactText": "Vous fabriquez un RUTF, en connaissez un absent de l'annuaire ou souhaitez collaborer ? Écrivez-nous, nous vous répondrons par e-mail.",
     "sentTitle": "Message envoyé",
@@ -83,10 +80,7 @@
       "sources": "Sources",
       "src1": "Rapport technique",
       "src2": "Article scientifique",
-      "src3": "Fabricant",
-      "org1": "ONG",
-      "org2": "Équipe de nutrition",
-      "org3": "Professionnel de santé"
+      "src3": "Fabricant"
     },
     "f4Kicker": "Normes officielles",
     "f4Title": "Comparé aux normes officielles.",
@@ -100,7 +94,7 @@
     "f4Link": "Voir les normes et les fourchettes",
     "f4Note": "Une aide fondée sur les données du fabricant, pas une certification.",
     "whoTitle": "À qui s’adresse RUTFinder ?",
-    "whoText": "Aux organisations et aux professionnels qui luttent contre la malnutrition aiguë.",
+    "whoText": "Gratuit pour les organisations et les professionnels qui luttent contre la malnutrition aiguë. Une personne de l’équipe examine chaque demande.",
     "who": [
       {
         "title": "ONG et agences humanitaires",
@@ -119,14 +113,10 @@
         "text": "Des données sourcées pour des travaux, des revues et des études comparatives sur les aliments thérapeutiques."
       }
     ],
-    "makerTitle": "Vous fabriquez un RUTF ?",
-    "makerText": "Nous voulons qu’ils figurent tous dans l’annuaire. Dites-nous lequel et nous examinerons ses données et ses sources.",
-    "makerCta": "Écrivez-nous",
     "mapTitle": "Il y a des RUTF plus près que vous ne le pensez.",
     "mapText": "Chaque point est un pays où au moins un produit de l'annuaire est fabriqué. Demandez un accès pour voir lesquels, qui les fabrique et comment ils se comparent.",
     "mapCta": "Voir ce qu'il y a dans chaque pays",
     "mapHave": "Vous avez déjà un compte ?",
-    "free": "Accès gratuit. Une personne de l’équipe examine chaque demande.",
     "mapLabel": "Carte du monde avec un point sur chaque pays où un produit de l'annuaire est fabriqué"
   },
   "signup": {

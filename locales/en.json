@@ -67,9 +67,6 @@
     "f2Kicker": "Sources",
     "f2Title": "Data with a source.",
     "f2Text": "Every figure links to where it came from. If it isn't known, the sheet says so.",
-    "f3Kicker": "Free access",
-    "f3Title": "Free for those who treat malnutrition.",
-    "f3Text": "NGOs, nutrition teams and health professionals. A member of our team reviews every request.",
     "contactTitle": "Drop us a line, we read everything.",
     "contactText": "Do you make a RUTF, know of one that isn't in the directory, or want to work with us? Write to us and we'll reply by email.",
     "sentTitle": "Message sent",
@@ -83,10 +80,7 @@
       "sources": "Sources",
       "src1": "Technical report",
       "src2": "Scientific article",
-      "src3": "Manufacturer",
-      "org1": "NGO",
-      "org2": "Nutrition team",
-      "org3": "Health professional"
+      "src3": "Manufacturer"
     },
     "f4Kicker": "Official standards",
     "f4Title": "Checked against official standards.",
@@ -100,7 +94,7 @@
     "f4Link": "See the standards and ranges",
     "f4Note": "Guidance based on manufacturer data, not certification.",
     "whoTitle": "Who is RUTFinder for?",
-    "whoText": "For organisations and professionals working against acute malnutrition.",
+    "whoText": "Free for organisations and professionals working against acute malnutrition. A member of our team reviews every request.",
     "who": [
       {
         "title": "NGOs and humanitarian agencies",
@@ -119,14 +113,10 @@
         "text": "Sourced data for papers, reviews and comparative studies on therapeutic foods."
       }
     ],
-    "makerTitle": "Do you make a RUTF?",
-    "makerText": "We want every one in the directory. Tell us which it is and we’ll review its data and sources.",
-    "makerCta": "Write to us",
     "mapTitle": "There's RUTF closer than you think.",
     "mapText": "Each dot is a country where at least one product in the directory is made. Request access to see which ones, who makes them and how they compare.",
     "mapCta": "See what's in each country",
     "mapHave": "Already have an account?",
-    "free": "Free access. A member of our team reviews every request.",
     "mapLabel": "World map with a dot on each country where a product in the directory is made"
   },
   "signup": {

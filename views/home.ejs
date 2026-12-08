@@ -23,7 +23,7 @@
     <h2 id="t-proposito"><%= t('home.sectionTitle') %></h2>
     <p><%= t('home.sectionText') %></p>
   </div>
-  <%# Cuatro franjas: texto a un lado y, al otro, una pieza de interfaz que ilustra la idea (decorativa, aria-hidden).
+  <%# Tres franjas: texto a un lado y, al otro, una pieza de interfaz que ilustra la idea (decorativa, aria-hidden).
       En escritorio los lados se alternan; el orden del HTML (texto primero) no cambia, así que el lector de pantalla
       lee siempre igual. La última, las normas, va en violeta: es lo que más nos diferencia. %>
   <div class="bands">
@@ -60,28 +60,8 @@
       </div>
     </article>
 
-    <article class="band reveal">
-      <div class="band-text">
-        <p class="band-kicker"><span class="band-ico"><%- icon('users') %></span><%= t('home.f3Kicker') %></p>
-        <h3><%= t('home.f3Title') %></h3>
-        <p><%= t('home.f3Text') %></p>
-      </div>
-      <div class="band-stage" aria-hidden="true">
-        <div class="art-stack art-stack-wide">
-          <p class="art-input"><%- icon('plus') %><span><%= t('signup.organization') %>…</span></p>
-          <ul class="art-menu">
-            <li><%- icon('users') %><%= t('home.mock.org1') %></li>
-            <li><%- icon('nutrition') %><%= t('home.mock.org2') %></li>
-            <li class="on"><%- icon('general') %><%= t('home.mock.org3') %></li>
-            <li class="art-sep"></li>
-            <li><%- icon('check') %><%= t('signup.why2Title') %></li>
-          </ul>
-        </div>
-      </div>
-    </article>
-
     <%# Franja violeta: el semáforo de normas (standards.js). Normas en texto, sin logos: sus emblemas no se pueden usar sin permiso. %>
-    <article class="band band-flip band-norms reveal">
+    <article class="band band-norms reveal">
       <div class="band-text">
         <p class="band-kicker"><span class="band-ico"><%- icon('standards') %></span><%= t('home.f4Kicker') %></p>
         <h3><%= t('home.f4Title') %></h3>
@@ -110,27 +90,19 @@
   </div>
 </section>
 
-<%# ¿Para quién?: cuatro perfiles con un uso concreto cada uno (también da al buscador las palabras con las que nos buscan)
-    y, aparte, los fabricantes, que son otro público: les pedimos que nos escriban. %>
+<%# ¿Para quién?: cuatro perfiles con un uso concreto cada uno (también da al buscador las palabras con las que nos buscan).
+    La entradilla dice que es gratis y que una persona revisa cada solicitud. Los fabricantes ya tienen el friso y el contacto. %>
 <section class="section-wrap" id="para-quien" aria-labelledby="t-para-quien">
   <div class="section-head reveal">
     <h2 id="t-para-quien"><%= t('home.whoTitle') %></h2>
     <p><%= t('home.whoText') %></p>
   </div>
-  <% const whoIcons = [['users', 'lilac'], ['building', 'mint'], ['nutrition', 'peach'], ['cap', 'sun']]; %>
+  <% const whoIcons = ['users', 'building', 'nutrition', 'cap']; %>
   <ul class="who reveal" role="list">
     <% t('home.who').forEach((w, i) => { %>
-      <li class="module who-card"><span class="tint tint-<%= whoIcons[i][1] %>"><%- icon(whoIcons[i][0]) %></span><h3><%= w.title %></h3><p><%= w.text %></p></li>
+      <li class="module who-card"><span class="band-ico"><%- icon(whoIcons[i]) %></span><h3><%= w.title %></h3><p><%= w.text %></p></li>
     <% }) %>
   </ul>
-  <div class="maker reveal">
-    <span class="tint"><%- icon('production') %></span>
-    <div class="maker-text">
-      <h3><%= t('home.makerTitle') %></h3>
-      <p><%= t('home.makerText') %></p>
-    </div>
-    <a class="btn btn-primary btn-lg" href="#contacto"><%- icon('mail') %><%= t('home.makerCta') %></a>
-  </div>
 </section>
 
 <%# Mapa gancho: un punto por país productor, todos iguales, sin cifras ni nombres. El detalle está dentro (/productos, vista de mapa).
@@ -141,13 +113,12 @@
   <div class="module home-map reveal">
     <div class="home-map-head">
       <div class="home-map-text">
-        <span class="tint tint-red"><%- icon('globe') %></span>
         <h2 id="t-mapa"><%= t('home.mapTitle') %></h2>
         <p><%= t('home.mapText') %></p>
       </div>
       <div class="home-map-cta">
         <a class="btn btn-primary btn-lg" href="/registro"><%= t('home.mapCta') %><%- icon('next') %></a>
-        <p class="free-note"><%- icon('check') %><%= t('home.free') %></p>
+        <p class="free-note"><%- icon('check') %><%= t('signup.free') %></p>
         <p class="home-map-login"><%= t('home.mapHave') %> <a class="link" href="/login"><%= t('nav.login') %></a></p>
       </div>
     </div>
@@ -187,7 +158,6 @@
 <section class="section-wrap" id="contacto" aria-labelledby="t-contacto">
   <div class="module contact reveal">
     <div class="contact-text">
-      <span class="tint tint-red"><%- icon('mail') %></span>
       <h2 id="t-contacto"><%= t('home.contactTitle') %></h2>
       <p><%= t('home.contactText') %></p>
     </div>

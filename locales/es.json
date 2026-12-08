@@ -67,9 +67,6 @@
     "f2Kicker": "Fuentes",
     "f2Title": "Datos con fuente.",
     "f2Text": "Cada dato enlaza a su origen. Si no se conoce, la ficha lo dice.",
-    "f3Kicker": "Acceso gratuito",
-    "f3Title": "Gratis para quien trata la desnutrición.",
-    "f3Text": "ONG, equipos de nutrición y profesionales sanitarios. Una persona del equipo revisa cada acceso.",
     "contactTitle": "Escríbenos, te leemos.",
     "contactText": "¿Fabricas un RUTF, conoces uno que no está en el directorio o quieres colaborar? Escríbenos y te responderemos por email.",
     "sentTitle": "Mensaje enviado",
@@ -83,10 +80,7 @@
       "sources": "Fuentes",
       "src1": "Informe técnico",
       "src2": "Artículo científico",
-      "src3": "Fabricante",
-      "org1": "ONG",
-      "org2": "Equipo de nutrición",
-      "org3": "Profesional sanitario"
+      "src3": "Fabricante"
     },
     "f4Kicker": "Normas oficiales",
     "f4Title": "Comparado con las normas oficiales.",
@@ -100,7 +94,7 @@
     "f4Link": "Ver las normas y los rangos",
     "f4Note": "Orientación con los datos del fabricante, no certificación.",
     "whoTitle": "¿Para quién es RUTFinder?",
-    "whoText": "Para las organizaciones y profesionales que trabajan contra la desnutrición aguda.",
+    "whoText": "Gratis para las organizaciones y profesionales que trabajan contra la desnutrición aguda. Una persona del equipo revisa cada solicitud.",
     "who": [
       {
         "title": "ONG y agencias humanitarias",
@@ -119,14 +113,10 @@
         "text": "Datos con su fuente para trabajos, revisiones y estudios comparativos sobre alimentos terapéuticos."
       }
     ],
-    "makerTitle": "¿Fabricas un RUTF?",
-    "makerText": "Queremos que estén todos en el directorio. Cuéntanos cuál es y revisaremos sus datos y sus fuentes.",
-    "makerCta": "Escríbenos",
     "mapTitle": "Hay RUTF más cerca de lo que crees.",
     "mapText": "Cada punto es un país donde se fabrica al menos un producto del directorio. Solicita acceso para ver cuáles son, quién los produce y cómo se comparan.",
     "mapCta": "Ver qué hay en cada país",
     "mapHave": "¿Ya tienes cuenta?",
-    "free": "Acceso gratuito. Una persona del equipo revisa cada solicitud.",
     "mapLabel": "Mapa del mundo con un punto en cada país donde se fabrica algún producto del directorio"
   },
   "signup": {
