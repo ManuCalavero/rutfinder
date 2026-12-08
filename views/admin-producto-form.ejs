@@ -8,12 +8,23 @@
 <% } %>
 <form method="post" action="<%= product.id ? `/admin/productos/${product.id}` : '/admin/productos' %>">
   <input type="hidden" name="_csrf" value="<%= csrf() %>">
-  <div class="product-layout">
-    <div class="sections">
-      <div class="box section">
-        <label for="name">Nombre</label>
-        <input id="name" name="name" type="text" value="<%= product.name %>" maxlength="300" required>
-      </div>
+  <%# Secciones en pestañas. Sin JavaScript es una fila de enlaces y todas las secciones se ven seguidas, como antes;
+      app.js (9) las convierte en pestañas (tablist/tab/tabpanel) y muestra una cada vez. El nombre y «Guardar» quedan
+      siempre a la vista, fuera de las pestañas. Cada pestaña dice cuántos campos tienen datos (app.js lo actualiza al escribir). %>
+  <% const specs = product.specs || {};
+     const tabs = [{ id: 'standards', title: 'Normas', filled: std.rows.filter((r) => specs[r.key] != null && specs[r.key] !== '').length, total: std.rows.length },
+       ...groups.map((g) => ({ id: g.id, title: g.title, filled: g.filled, total: g.total }))]; %>
+  <div class="edit-sections">
+    <div class="box section">
+      <label for="name">Nombre</label>
+      <input id="name" name="name" type="text" value="<%= product.name %>" maxlength="300" required>
+    </div>
+    <div class="edit-tabs" data-tabs data-count-fields="textarea, [name^=&quot;s_&quot;]">
+      <nav class="tab-strip" aria-label="Secciones de la ficha">
+        <% tabs.forEach((g) => { %>
+          <a class="tab" href="#<%= g.id %>"><%- icon(g.id) %><span class="tab-label"><%= g.title %></span><span class="tab-count<%= g.filled ? '' : ' tab-count-0' %>" data-tab-count><span aria-hidden="true"><%= g.filled %>/<%= g.total %></span><span class="sr-only">, <%= g.filled %> de <%= g.total %> con datos</span></span></a>
+        <% }) %>
+      </nav>
       <%- include('partials/standards-form', { product, std, suggestions, sources }) %>
       <% groups.forEach((g) => { %>
         <section class="box section" id="<%= g.id %>" aria-labelledby="t-<%= g.id %>">
@@ -28,12 +39,11 @@
           </div>
         </section>
       <% }) %>
-      <div class="form-bar">
-        <button type="submit" class="btn btn-primary"><%= product.id ? 'Guardar' : 'Crear producto' %></button>
-        <a class="btn" href="<%= back %>">Cancelar</a>
-      </div>
     </div>
-    <%- include('partials/toc', { groups: [{ id: 'standards', title: 'Normas', filled: std.hasData }, ...groups] }) %>
+    <div class="form-bar">
+      <button type="submit" class="btn btn-primary"><%= product.id ? 'Guardar' : 'Crear producto' %></button>
+      <a class="btn" href="<%= back %>">Cancelar</a>
+    </div>
   </div>
 </form>
 <%- include('partials/foot') %>

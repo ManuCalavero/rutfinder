@@ -7,6 +7,7 @@
 // 6) Semáforo de normas (formulario del panel): el estado de cada valor se recalcula al escribir.
 // 7) Tablas con desplazamiento horizontal: se pueden enfocar y mover con el teclado (WCAG 2.1.1).
 // 8) Mapa de la portada: los puntos aparecen al llegar a él (si el sistema no pide menos movimiento).
+// 9) Pestañas (formulario de producto del panel): una sección cada vez, con flechas, Inicio y Fin (patrón ARIA tabs).
 // Se carga con defer: el DOM ya está listo cuando se ejecuta.
 (() => {
   // Tablas anchas: si no caben, el contenedor recibe foco (flechas para desplazar) y se nombra
@@ -206,4 +207,104 @@
     }, { threshold: 0.4 });
     io.observe(pins);
   }
+
+  // Pestañas: [data-tabs] con una fila de enlaces (.tab-strip) a secciones de la misma página. Sin JavaScript los enlaces
+  // saltan a cada sección; aquí pasan a tablist/tab/tabpanel y solo se ve la elegida (patrón ARIA «tabs» con activación
+  // automática). La pestaña elegida queda en la URL (#id). Si al enviar hay un campo no válido en una pestaña oculta,
+  // se abre esa pestaña para que el navegador pueda señalarlo. [data-tab-count]: cuántos campos de la sección tienen datos
+  // (los que casan con data-count-fields); se actualiza al escribir.
+  document.querySelectorAll('[data-tabs]').forEach((box) => {
+    const list = box.querySelector('.tab-strip');
+    const tabs = list ? [...list.querySelectorAll('a[href^="#"]')] : [];
+    const panels = tabs.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    if (!tabs.length || panels.some((p) => !p || !box.contains(p))) return;
+    box.classList.add('tabs-on');
+    list.setAttribute('role', 'tablist');
+    tabs.forEach((a, i) => {
+      a.id = `tab-${panels[i].id}`;
+      a.setAttribute('role', 'tab');
+      a.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', a.id);
+    });
+
+    let current = -1;
+    const select = (i, { focus = false, user = false } = {}) => {
+      current = i;
+      tabs.forEach((a, k) => {
+        a.setAttribute('aria-selected', String(k === i));
+        a.tabIndex = k === i ? 0 : -1;
+        panels[k].hidden = k !== i;
+      });
+      const a = tabs[i];
+      if (a.offsetLeft < list.scrollLeft || a.offsetLeft + a.offsetWidth > list.scrollLeft + list.clientWidth) {
+        list.scrollLeft = a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2;
+      }
+      if (focus) a.focus();
+      if (!user) return;
+      history.replaceState(history.state, '', a.hash);
+      // Si la fila de pestañas va pegada arriba (se había bajado por la sección), la nueva se ve desde el principio
+      if (list.getBoundingClientRect().top - box.getBoundingClientRect().top > 2) box.scrollIntoView();
+    };
+    const panelOf = (hash) => {
+      const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+      return el ? { k: panels.findIndex((p) => p.contains(el)), el } : { k: -1 };
+    };
+
+    tabs.forEach((a, i) => a.addEventListener('click', (e) => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      select(i, { user: true });
+    }));
+    list.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const k = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (e.key === ' ') e.preventDefault();
+      if (k === undefined) return;
+      e.preventDefault();
+      select((k + tabs.length) % tabs.length, { focus: true, user: true });
+    });
+    // Otros enlaces de la página a una sección (o a algo dentro de ella): abren su pestaña
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || tabs.includes(link)) return;
+      const { k, el } = panelOf(link.hash);
+      if (k < 0) return;
+      e.preventDefault();
+      select(k, { focus: el === panels[k], user: true });
+      if (el !== panels[k]) el.scrollIntoView({ block: 'center' });
+    });
+    window.addEventListener('hashchange', () => { const { k } = panelOf(location.hash); if (k >= 0 && k !== current) select(k); });
+
+    const form = box.closest('form');
+    let first = null;
+    if (form) {
+      form.addEventListener('invalid', (e) => {
+        if (first) return;
+        first = e.target;
+        setTimeout(() => { first = null; });
+        const k = panels.findIndex((p) => p.contains(e.target));
+        if (k < 0 || k === current) return;
+        select(k);
+        history.replaceState(history.state, '', tabs[k].hash);
+      }, true);
+    }
+
+    const countable = box.dataset.countFields;
+    tabs.forEach((a, i) => {
+      const count = a.querySelector('[data-tab-count]');
+      if (!count || !countable) return;
+      const fields = [...panels[i].querySelectorAll(countable)];
+      const update = () => {
+        const n = fields.filter((f) => f.value.trim()).length;
+        count.classList.toggle('tab-count-0', !n);
+        count.querySelectorAll('span').forEach((s) => { s.textContent = s.textContent.replace(/\d+/, n); });
+      };
+      panels[i].addEventListener('input', update);
+      panels[i].addEventListener('change', update);
+    });
+
+    const start = panelOf(location.hash).k;
+    select(start < 0 ? 0 : start);
+  });
 })();

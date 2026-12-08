@@ -1,6 +1,8 @@
 <% const initials = user.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); %>
 <details class="dropdown account">
-  <summary aria-label="<%= t('account.label', { name: user.name }) %>"><span class="avatar" aria-hidden="true"><%= initials %></span><span class="account-name"><%= user.name %><small><%= user.email %></small></span><%- icon('down') %></summary>
+  <%# Nombre del botón: «Cuenta de …» y el email, en texto para lector de pantalla. El nombre y el email visibles
+      (que se ocultan en pantallas estrechas) van aria-hidden para no oírlos dos veces; el nombre accesible los contiene (WCAG 2.5.3). %>
+  <summary><span class="avatar" aria-hidden="true"><%= initials %></span><span class="account-name" aria-hidden="true"><%= user.name %><small><%= user.email %></small></span><span class="sr-only"><%= t('account.label', { name: user.name }) %>, <%= user.email %></span><%- icon('down') %></summary>
   <div class="dropdown-panel menu">
     <p class="menu-who"><strong><%= user.name %></strong><span><%= user.email %></span></p>
     <% if (user.role === 'admin') { %><a href="/admin/cuenta"><%= t('account.mine') %></a><% } %>
